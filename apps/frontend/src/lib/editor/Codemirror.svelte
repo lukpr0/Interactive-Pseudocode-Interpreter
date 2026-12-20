@@ -56,6 +56,12 @@
         }
     })
 
+    const fontSizeTheme = EditorView.theme({
+        "&": {
+            fontSize: "11pt"
+        }
+    });
+
     const darkTheme = EditorView.theme({
     }, {dark: true})
     
@@ -88,6 +94,7 @@
             basicSetup,
             vimPlugin,
             baseTheme,
+            fontSizeTheme,
             themePlugin,
             lintGutter(),
             highlightWhitespace(),
