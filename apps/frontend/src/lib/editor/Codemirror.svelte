@@ -7,30 +7,33 @@
     import { basicSetup, EditorView } from "codemirror";
     import { indentWithTab } from "@codemirror/commands";
     import { vim } from "@replit/codemirror-vim";
-    import { combineConfig, Compartment, EditorState } from "@codemirror/state";
+    import { combineConfig, Compartment, EditorState, type Extension } from "@codemirror/state";
     import { onMount } from "svelte";
     import { lintGutter, setDiagnostics } from "@codemirror/lint"
     import type ErrorInformation from "../shared/errorLocation";
     import { shared } from "$lib/shared/state.svelte";
     import { parser } from "./pseudo";
-    import { extensions, pseudoHighlighting } from "./highlight";
+    import { code_extensions, monokai_extensions, eclipse_extensions, pseudoHighlighting, none_extensions } from "./highlight";
     import { LanguageSupport, LRLanguage } from "@codemirror/language";
 
     let {
         onchange = () => {},
         value = $bindable(''),
         vimMode = $bindable(false),
-        errors = []
+        errors = [],
+        colors = $bindable("none"),
     }: {
         onchange: () => void,
         value: string,
         vimMode: boolean,
-        errors: ErrorInformation[]
+        errors: ErrorInformation[],
+        colors: string
     } = $props();
 
     let container: HTMLElement;
     const vimCompartment = new Compartment()
     const vimPlugin = vimCompartment.of([])
+    
 
     const baseTheme = EditorView.theme({
         "&": {
@@ -87,6 +90,9 @@
     
     const themeCompartment = new Compartment()
     const themePlugin = themeCompartment.of([])
+    
+    const colorCompartment = new Compartment()
+    const colorPlugin = colorCompartment.of([])
 
     const state = EditorState.create({
         doc: value,
@@ -99,7 +105,7 @@
             lintGutter(),
             highlightWhitespace(),
             pseudo(),
-            ...extensions,
+            colorPlugin,
             EditorView.updateListener.of(v => {
                 if (v.docChanged) {
                     value = v.state.doc.toString()
@@ -128,6 +134,12 @@
             effects: [themeCompartment.reconfigure(shared.darkMode ? darkTheme : lightTheme)]
         })
     )
+
+    $effect(
+        () =>  view.dispatch({
+            effects: [colorCompartment.reconfigure(selectColortheme(colors))]
+        })
+    )
     
     $effect(
         () => {
@@ -140,6 +152,20 @@
             view.dispatch(...specs)
         }
     )
+
+    function selectColortheme(color: string): Extension[] {
+        switch (color) {
+            case "code":
+                return code_extensions;
+            case "monokai":
+                return monokai_extensions;
+            case "eclipse":
+                return eclipse_extensions;
+            default:
+                return none_extensions; 
+        }
+    }
+
 
 </script>
 

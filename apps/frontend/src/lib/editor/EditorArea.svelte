@@ -4,7 +4,7 @@
 </div>
 
 {#snippet editor()}
-    <Codemirror bind:value={shared.code} vimMode={shared.vimMode} errors={shared.errorLocations} onchange={changeCode}></Codemirror>
+    <Codemirror bind:value={shared.code} vimMode={shared.vimMode} errors={shared.errorLocations} onchange={changeCode} bind:colors={shared.colors}></Codemirror>
 {/snippet}
 
 {#snippet typst()}
