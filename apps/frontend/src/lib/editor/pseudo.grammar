@@ -1,133 +1,200 @@
-@top PseudoCode { program }
+@top Program { NewlineList<ProgramStatement> eof }
 
-expr { orexpr }
-orexpr { orexpr OR andexpr | andexpr }
-andexpr { andexpr AND compexpr | compexpr }
-compexpr { compexpr (LESSEQUAL | LESSTHAN | EQUALS | NOTEQUAL | GREATERTHAN | GREATEREQUAL ) addexpr | addexpr }
-addexpr { addexpr (PLUS | MINUS)  multexpr | multexpr }
-multexpr { multexpr (STAR | SLASH | DIV | MOD ) diffexpr | diffexpr }
-diffexpr { diffexpr BACKSLASH  unionexpr | unionexpr }
-unionexpr { unionexpr UNION intersectexpr | intersectexpr }
-intersectexpr { intersectexpr INTERSECT unaryexpr | unaryexpr }
-unaryexpr { MINUS unaryexpr | NOT unaryexpr | inexpr }
-inexpr { inexpr IN accessorexpr | accessorexpr }
-accessorexpr { accessorexpr LBRACK expr RBRACK | accessorexpr DOT IDENTIFIER | accessorexpr DOT funccall | compositeexpr }
-compositeexpr { arrayexpr | setexpr | objectexpr | dictexpr | tupleexpr | atomicexpr }
-funccall { IDENTIFIER LPAREN list<expr>? RPAREN }
-arrayexpr { LBRACK multilinelist<expr> RBRACK }
-setexpr { LCURLY multilinelist<expr> RCURLY }
-objectexpr { LCURLY multilinelistoneitem<(IDENTIFIER COLON expr)> RCURLY }
-dictexpr { LBRACK multilinelistoneitem<(expr COLON expr)> RBRACK }
-tupleexpr { LPAREN expr COMMA multilinelistonecomma<expr> RPAREN }
-atomicexpr { LPAREN expr RPAREN | INT | FLOAT | STRING | TRUE | FALSE | NIL | IDENTIFIER | funccall }
-
-
-lexpr { list<lexpr_part> }
-lexpr_part { IDENTIFIER accessor* }
-accessor { LBRACK expr RBRACK | DOT IDENTIFIER }
-
-stat { assignstat | whilestat | repeatstat | ifstat | forstat | expr | breakstat | returnstat | continuestat }
-breakstat { BREAK }
-continuestat { CONTINUE }
-returnstat { RETURN expr? }
-assignstat { expr ASSIGN expr }
-whilestat { WHILE expr DO NEWLINE statlist END }
-repeatstat { REPEAT statlist UNTIL expr NEWLINE }
-
-ifstat { ifhead statlist (ELSE ifhead statlist)* (ELSE NEWLINE statlist)? END }
-ifhead { IF expr THEN NEWLINE }
-
-forstat { FOR iterator DO NEWLINE statlist END }
-iterator { lexpr IN range | lexpr IN expr }
-range { expr DOTDOT EQUALS? expr }
-
-algorithm { FUNCTION IDENTIFIER arglist NEWLINE statlist END }
-arglist {  LPAREN list<IDENTIFIER>? RPAREN }
-statlist { (stat? NEWLINE)* stat? }
-
-programstat { stat | algorithm }
-program { (programstat? NEWLINE)* programstat? }
-
-@tokens {
-    AND  { "and" }
-    OR  { "or" }
-    NOT  { "not" }
-    IF { "if" }
-    FOR { "for" }
-    WHILE { "while" }
-    THEN { "then" }
-    DO { "do" }
-    REPEAT { "repeat" }
-    UNTIL { "until" }
-    END { "end" }
-    IN { "in" }
-    RETURN { "return" }
-    BREAK { "break" }
-    CONTINUE { "continue" }
-    ELSE { "else" }
-    DIV { "div" }
-    MOD { "mod" }
-    FUNCTION { "function" }
-    UNION { "union" }
-    INTERSECT { "intersect" }
-    TRUE { "true" }
-    FALSE { "false" }
-    NIL { "nil" }
-    EQUALS { "=" }
-    ASSIGN { ":=" }
-    COMMA { "," }
-    LPAREN { "(" }
-    RPAREN { ")" }
-    LCURLY { "{" }
-    RCURLY { "}" }
-    LBRACK { "[" }
-    RBRACK { "]" }
-    DOTDOT { ".." }
-    DOT { "." }
-    PLUS { "+" }
-    MINUS { "-" }
-    STAR { "*" }
-    SLASH { "/" }
-    BACKSLASH { "\\" }
-    COLON { ":" }
-    LESSTHAN { "<" }
-    GREATERTHAN { ">" }
-    LESSEQUAL { "<=" }
-    GREATEREQUAL { ">=" }
-    NOTEQUAL { "!=" }
-    DOUBLESLASH { "//" }
-    SLASHSTAR { "/*" }
-    STARSLASH { "*/" }
-
-    INT { @digit+ }
-
-    FLOAT {
-        @digit* "." @digit+ |
-        @digit+ "." @digit* 
-    }
-
-    @precedence { FLOAT, INT, DOT }
-    @precedence { TRUE, FALSE, NIL, NOT, OR, AND, WHILE, CONTINUE, FOR, IN, DO, IF, THEN, ELSE, FUNCTION, REPEAT, UNTIL, END, RETURN, BREAK, IDENTIFIER }
-    STRING { '"' char* '"' }
-    char { $[\u{20}\u{21}\u{23}-\u{5b}\u{5d}-\u{10ffff}] }
-
-    alphanumeric { @asciiLetter | @digit } 
-    IDENTIFIER { @asciiLetter alphanumeric* }
-
-    NEWLINE { "\r"? "\n" }
-
-    WHITESPACE { $[ \t\f] }
-
-    @precedence { COMMENT, SLASH }
-    COMMENT { SLASHSTAR char* STARSLASH | DOUBLESLASH ![\r\n]*}
+ProgramStatement {
+  Statement | Declaration
 }
 
-@skip { WHITESPACE | COMMENT }
-list<item> { item (COMMA item)* COMMA? }
-multilinelist<item> { NEWLINE* (item (NEWLINE* COMMA NEWLINE* item)* COMMA? NEWLINE*)?}
-multilinelistoneitem<item> { NEWLINE* item (NEWLINE* COMMA NEWLINE* item)* COMMA? NEWLINE*}
-multilinelistonecomma<item> { (NEWLINE* item NEWLINE* COMMA )* item? NEWLINE*}
+Statement {
+  Assignment | WhileStatement | RepeatStatement | IfStatement | ForStatement | Expression | Break | Continue | ReturnStatement
+}
+
+Assignment {
+  Expression Assign Expression
+}
+
+WhileStatement {
+  While Expression Do "\n" NewlineList<Statement> End
+}
+
+RepeatStatement {
+  Repeat NewlineList<Statement> Until Expression
+}
+
+IfHead {
+  If Expression Then 
+}
+
+IfStatement {
+  IfHead NewlineList<Statement> (Else IfHead NewlineList<Statement>)* ~else (Else NewlineList<Statement>)? ~else End
+}
+
+ForStatement {
+  For Iterator Do "\n" NewlineList<Statement> End
+}
+
+Iterator {
+  LExpression In (Range | Expression)
+}
+
+Range {
+  Expression DotDot Equal? Expression
+}
+
+ReturnStatement {
+  Return Expression?
+}
+
+Declaration {
+  Function Name ArgumentList "\n" NewlineList<Statement> End
+}
+
+ArgumentList {
+  LParen (Name (Comma Name)*)? RParen
+}
+
+@precedence { dot @right, in @left intersect @left, union @left, difference @left, times @left, plus @left, compare @left, and @left, or @left}
+
+Expression {
+  Int | Float | String | True | False | Nil | Name 
+  | FunctionCall
+  | Expression !dot Dot FunctionCall
+  | LParen Expression RParen
+  | ArrayExpression
+  | SetExpression
+  | ObjectExpression
+  | DictionaryExpression
+  | TupleExpression
+  | Expression !dot LBrack Expression RBrack
+  | Expression !dot Dot Name
+  | Expression !in  In Expression
+  | Not Expression
+  | Minus Expression
+  | Expression !intersect Intersect Expression
+  | Expression !union Union Expression
+  | Expression !difference SetDifference Expression
+  | Expression !times (Multiply | Divide | Div | Mod) Expression
+  | Expression !plus (Plus | Minus) Expression
+  | Expression !compare (Less | Greater | LessEqual | GreaterEqual | Equal | Unequal) Expression
+  | Expression !and And Expression
+  | Expression !or Or Expression
+}
+
+LExpression {
+   LExpressionPart (Comma LExpressionPart)*
+}
+
+LExpressionPart {
+  Name (LBrack Expression RBrack)*
+}
+
+FunctionCall {
+  Name LParen ( Expression (Comma Expression)* )? RParen
+}
+
+ArrayExpression {
+  LBrack newline* (Expression newline* (Comma newline* Expression newline*)* (Comma newline*)?)? RBrack
+}
+
+SetExpression {
+  LBrace newline* (Expression newline* (Comma newline* Expression newline*)* (Comma newline*)?)? RBrace
+}
+
+ObjectExpression {
+  LBrace newline* (NameValuePair newline* (Comma newline* NameValuePair newline*)* (Comma newline*)?) RBrace
+}
+
+NameValuePair {
+  Name Colon Expression
+}
+
+DictionaryExpression {
+  LBrack newline* (KeyValuePair newline* (Comma newline* KeyValuePair newline*)* (Comma newline*)?) RBrack
+}
+
+KeyValuePair {
+  Expression Colon Expression
+}
+
+TupleExpression {
+  LParen ((newline* Expression newline* Comma)+ (newline* Expression)?)? RParen
+}
+
+Function {@specialize<Name, "function">}
+End {@specialize<Name, "end">}
+True {@specialize<Name, "true">}
+False {@specialize<Name, "false">}
+Nil {@specialize<Name, "nil">}
+In {@specialize<Name, "in">}
+Not {@specialize<Name, "not">}
+Intersect {@specialize<Name, "intersect">}
+Union {@specialize<Name, "union">}
+And {@specialize<Name, "and">}
+Or {@specialize<Name, "or">}
+Div {@specialize<Name, "div">}
+Mod {@specialize<Name, "mod">}
+While {@specialize<Name, "while">}
+For {@specialize<Name, "for">}
+If {@specialize<Name, "if">}
+Do {@specialize<Name, "do">}
+Then {@specialize<Name, "then">}
+Else {@specialize<Name, "else">}
+Repeat {@specialize<Name, "repeat">}
+Until {@specialize<Name, "until">}
+Break {@specialize<Name, "break">}
+Continue {@specialize<Name, "continue">}
+Return {@specialize<Name, "return">}
+
+NewlineList<content> {
+  "\n"* (content "\n"+)* content?
+}
+
+@skip {
+  whitespace | BlockComment | LineComment
+}
+
+@skip {} {
+  BlockComment { "/*" (blockCommentContent | blockCommentNewline)* blockCommentEnd }
+}
+
+@local tokens {
+  blockCommentEnd { "*/" }
+  blockCommentNewline { "\n" }
+  @else blockCommentContent
+}
+
+@tokens {
+  LineComment { "//" ![\r\n]*}
+  Name { @asciiLetter (@asciiLetter | @digit)* }
+  Int { @digit+ }
+  Float { @digit* "." @digit+ | @digit+ "." @digit* }
+  String { "\"" ![\"]* "\""}
+  Less { "<" }
+  Greater { ">" }
+  LessEqual { "<=" }
+  GreaterEqual { ">=" }
+  Equal { "=" }
+  Unequal { "!=" }
+  Plus { "+" }
+  Minus { "-" }
+  Multiply { "*" }
+  Divide { "/" }
+  SetDifference { "\\" }
+  Comma { "," }
+  Dot { "." }
+  DotDot { ".." }
+  Colon {":"}
+  Assign { ":= " }
+  LParen { "(" }
+  RParen { ")" }
+  LBrack { "[" }
+  RBrack { "]" }
+  LBrace { "{" }
+  RBrace { "}" }
+  newline { "\r"? "\n" }
+  whitespace { $[ \t]+ }
+  eof { @eof }
+  @precedence { Float, Int }
+  @precedence { LineComment, Divide }
+}
 
 @external propSource pseudoHighlighting from "./highlight"
-
-@detectDelim

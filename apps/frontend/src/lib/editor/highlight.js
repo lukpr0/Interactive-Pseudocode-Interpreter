@@ -1,53 +1,53 @@
 import { styleTags, tags as t } from "@lezer/highlight";
 
 export const pseudoHighlighting = styleTags({
-  STRING: t.string,
-  "FLOAT INT": t.number,
-  "TRUE FALSE NIL": t.atom,
-  "funccall/IDENTIFIER": t.function(t.definition(t.name)),
-  "atomicexpr/IDENTIFIER": t.definition(t.variableName),
-  Null: t.null,
-  "COMMA": t.separator,
-  "": t.squareBracket,
-  "": t.brace,
-	"LBRACK RBRACK LCURLY RCURLY LPAREN RPAREN": t.paren,
-	" ASSIGN DOTDOT DOT PLUS MINUS COLON LESSTHAN GREATHERTHAN LESSEQUAL GREATEREQUAL EQUALS NOTEQUAL STAR SLASH DIV MOD UNION INTERSECT BACKSLASH": t.operator,
-	"AND OR NOT IF FOR WHILE THEN DO REPEAT UNTIL END IN RETURN BREAK CONTINUE ELSE  FUNCTION": t.keyword,
-	"COMMENT": t.comment
+  "Float Int": t.number,
+  "True False": t.atom,
+	"Nil": t.null,
+	"Function Declaration/End": t.definitionKeyword,
+	"End While For If Do Then Else Repeat Until Break Continue Return": t.controlKeyword,
+	"In Not Intersect Union And Or Div Mod": t.operatorKeyword,
+	"String": t.string,
+	"Name": t.name,
+  "FunctionCall/Name Declaration/Name": t.function(t.name),
+  "Comma": t.separator,
+	"Dot Colon DotDot Plus Minus Multiply Divide SetDifference Less Greater LessEqual GreaterEqual Equal Unequal Assign": t.operator,
+	"LBrack RBrack LBrace RBrace LParen RParen": t.paren,
+	"LineComment BlockComment": t.comment
 });
 
 // A very dim/dull syntax highlighting so you have something to look at, but also to trigger you to write your own ;)
 // Also shows that you can use `export let extension = [...]`, to add extensions to the "demo text" editor.
 //#41e44b  4645ca
+const define = "#569CD6"
+const name = "#9CDCFE"
+const keyword = "#C586C0"
+const functionname = "#D9D9A8"
+const stringliteral = "#CE9178"
+const numberliteral = "#B5CEA8"
+const operator = "#D4D4D4"
+const comment = "#6A9955"
+const paren = "#FFD700"
+//const paren1 = "#179FFF"
+//const paren2 = "#DA70D6"
+
 import { HighlightStyle, syntaxHighlighting } from "@codemirror/language";
 const syntax_colors = syntaxHighlighting(
   HighlightStyle.define(
     [
-      { tag: t.name, color: "#43002c" },
-      { tag: t.propertyName, color: "#41d6e4", fontWeight: "bold" },
-      { tag: t.comment, color: "#437e43" },
-      { tag: t.atom, color: "#a25496" },
-			{ tag: t.string, color: "#794646" },
-
-      { tag: t.literal, color: "#cc8bff" },
-      { tag: t.unit, color: "#7b87b8" },
-      { tag: t.null, color: "#7b87b8" },
-
-      { tag: t.keyword, color: "#4645ca" },
-      { tag: t.punctuation, color: "#a7a7a7" },
-      { tag: t.derefOperator, color: "#585858" },
-      { tag: t.special(t.brace), fontWeight: 700 },
-
-			{ tag: t.paren, color: "#ffff00" },
-      { tag: t.operator, color: "#a9a9a9" },
-      { tag: t.self, color: "white" },
-      { tag: t.function(t.punctuation), color: "white" },
-      { tag: t.special(t.logicOperator), color: "white", fontWeight: "bold" },
-      { tag: t.moduleKeyword, color: "white", fontWeight: "bold" },
-      { tag: t.controlKeyword, color: "white", fontWeight: "bold" },
-      { tag: t.controlOperator, color: "white", fontWeight: "bold" },
+      { tag: t.function(t.name), color: functionname },
+      { tag: t.comment, color: comment },
+      { tag: t.atom, color: define },
+      { tag: t.number, color: numberliteral },
+			{ tag: t.string, color: stringliteral },
+			{ tag: t.name, color: name},
+      { tag: t.null, color: define },
+      { tag: t.operator, color: operator },
+      { tag: t.controlKeyword, color: keyword },
+			{ tag: t.definitionKeyword, color: define },
+			{ tag: t.operatorKeyword, color: define },
+			{ tag: t.paren, color: paren}
     ],
-    { all: { color: "#8d2828" } }
   )
 );
 
