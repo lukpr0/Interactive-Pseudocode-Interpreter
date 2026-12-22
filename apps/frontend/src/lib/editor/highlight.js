@@ -10,8 +10,7 @@ export const pseudoHighlighting = styleTags({
 	"String": t.string,
 	"Name": t.name,
   "FunctionCall/Name Declaration/Name": t.function(t.name),
-  "Comma": t.separator,
-	"Dot Colon DotDot Plus Minus Multiply Divide SetDifference Less Greater LessEqual GreaterEqual Equal Unequal Assign": t.operator,
+	"Dot Colon Comma DotDot Plus Minus Multiply Divide SetDifference Less Greater LessEqual GreaterEqual Equal Unequal Assign": t.operator,
 	"LBrack RBrack LBrace RBrace LParen RParen": t.paren,
 	"LineComment BlockComment": t.comment
 });
@@ -93,7 +92,7 @@ const eclipse_black = "#000000";
 const eclipse = syntaxHighlighting(
   HighlightStyle.define(
     [
-      { tag: t.function(t.name), color: eclipse_grey, },
+      { tag: t.function(t.name), color: eclipse_black, },
       { tag: t.comment, color: eclipse_dark_green },
       { tag: t.atom, color: eclipse_pink },
       { tag: t.number, color: eclipse_black },
