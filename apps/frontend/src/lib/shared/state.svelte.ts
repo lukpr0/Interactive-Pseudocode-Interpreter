@@ -19,7 +19,8 @@ export const shared: {
     stepDuration: number,
     graph: Graph | undefined,
     updateGraph: (hasUpdates: boolean) => void,
-    resetGraph: boolean
+    resetGraph: boolean,
+    colors: string
 } = $state({
     code: "",
     vimMode: false,
@@ -37,5 +38,6 @@ export const shared: {
     stepDuration: 0,
     graph: undefined,
     updateGraph: (_) => {},
-    resetGraph: false
+    resetGraph: false,
+    colors: "none"
 })

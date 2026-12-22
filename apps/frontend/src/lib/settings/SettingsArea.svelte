@@ -19,6 +19,15 @@
         <Option name="vim-mode" bind:checked={shared.vimMode}>Enable vim mode</Option>
         <Option name="dark-mode" bind:checked={shared.darkMode}>Dark mode</Option>
         <Option name="reset-graph" bind:checked={shared.resetGraph}>Reset graph on new run</Option>
+        <div>
+            <label for="theme-pichker">Colortheme</label>
+            <select bind:value={shared.colors} id="theme-picker">
+                <option value="none">none</option>
+                <option value="code">code</option>
+                <option value="monokai">monokai</option>
+                <option value="eclipse">eclipse</option>
+            </select>
+        </div>
         <span><a href="https://github.com/lukpr0/Interactive-Pseudocode-Interpreter">report bugs</a></span>
         {#if shared.debug}
         <span>Versions: Frontend: {__FRONTEND_VERSION__} Interpreter: {__INTERPRETER_VERSION__} Parser: {__PARSER_VERSION__}</span>
