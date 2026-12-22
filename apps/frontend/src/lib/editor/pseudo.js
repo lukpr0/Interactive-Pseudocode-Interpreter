@@ -12,7 +12,7 @@ export const parser = LRParser.deserialize({
   propSources: [pseudoHighlighting],
   skippedNodes: [0,1,2,80],
   repeatNodeCount: 14,
-  tokenData: "(p~RkXY!vYZ#R]^#Ypq!vqr#ers#pxy$_yz$dz{$i{|$n|}$s}!O$x!O!P$}!P!Q%g!Q![&c![!]&n!^!_'R!_!`'`!`!a'e!c!}'r!}#O(Q#O#P(V#P#Q([#T#o'r#o#p(a#q#r(f~~(k~!{Q#S~XY!vpq!vn#YO#XU#]hh#]PYZ#`h#eO#]h~#hP!_!`#k~#pO!R~~#sTOr#prs$Ss;'S#p;'S;=`$X<%lO#p~$XOZ~~$[P;=`<%l#p~$dOa~~$iOc~~$nOw~~$sO{~~$xOb~~$}Os~~%SQdd!O!P%Y!Q![%_~%_O!j~Y%dPYY!Q![%_~%lQx~z{%r!P!Q%w~%wO#T~~%|TQ~OY%wZ]%w^;'S%w;'S;=`&]<%lO%w~&`P;=`<%l%w~&hQX~!O!P%_!Q![&cf&sPmb!_!`&vS&yPpq&|S'RO!US~'WP|~!_!`'Z~'`O!O~~'eO!Q~~'jP}~!_!`'m~'rO!P~~'wR]~!Q!['r!c!}'r#T#o'r~(VOf~~([Ov~~(aOg~~(fOi~~(kOj~~(pO#s~",
+  tokenData: "(v~RlXY!yYZ#U]^#]pq!yqr#hrs#sxy$byz$gz{$l{|$q|}$v}!O${!O!P%Q!P!Q%j!Q![&f![!]&q!^!_'U!_!`'c!`!a'h!c!}'u!}#O(W#O#P(]#P#Q(b#R#S'u#T#o'u#o#p(g#q#r(l~~(q~#OQ#S~XY!ypq!yn#]O#XU#]hh#`PYZ#ch#hO#]h~#kP!_!`#n~#sO!R~~#vTOr#srs$Vs;'S#s;'S;=`$[<%lO#s~$[OZ~~$_P;=`<%l#s~$gOa~~$lOc~~$qOw~~$vO{~~${Ob~~%QOs~~%VQdd!O!P%]!Q![%b~%bO!j~Y%gPYY!Q![%b~%oQx~z{%u!P!Q%z~%zO#T~~&PTQ~OY%zZ]%z^;'S%z;'S;=`&`<%lO%z~&cP;=`<%l%z~&kQX~!O!P%b!Q![&ff&vPmb!_!`&yS&|Ppq'PS'UO!US~'ZP|~!_!`'^~'cO!O~~'hO!Q~~'mP}~!_!`'p~'uO!P~~'zS]~!Q!['u!c!}'u#R#S'u#T#o'u~(]Of~~(bOv~~(gOg~~(lOi~~(qOj~~(vO#s~",
   tokenizers: [1, 2, 3, 4, new LocalTokenGroup("j~RQYZXz{^~^O#V~~aP!P!Qd~iO#W~~", 25, 98)],
   topRules: {"Program":[0,3]},
   specialized: [{term: 13, get: (value) => spec_Name[value] || -1}],

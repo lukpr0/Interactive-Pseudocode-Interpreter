@@ -164,7 +164,7 @@ NewlineList<content> {
 
 @tokens {
   LineComment { "//" ![\r\n]*}
-  Name { @asciiLetter (@asciiLetter | @digit)* }
+  Name { (@asciiLetter | "_") (@asciiLetter | @digit | "_")* }
   Int { @digit+ }
   Float { @digit* "." @digit+ | @digit+ "." @digit* }
   String { "\"" ![\"]* "\""}
