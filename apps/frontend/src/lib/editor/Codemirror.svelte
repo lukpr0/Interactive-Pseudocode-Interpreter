@@ -38,7 +38,6 @@
     const baseTheme = EditorView.theme({
         "&": {
             color: "var(--text)",
-            backgroundColor: "var(--bg)"
         },
         ".cm-content": {
             caretColor: "var(--text-mute)"
@@ -156,13 +155,13 @@
     function selectColortheme(color: string): Extension[] {
         switch (color) {
             case "code":
-                return code_extensions;
+                return [...code_extensions, EditorView.theme({"&": { backgroundColor: "#1E1E1E" }})];
             case "monokai":
-                return monokai_extensions;
+                return [...monokai_extensions, EditorView.theme({"&": { backgroundColor: "#272822" }})];
             case "eclipse":
-                return eclipse_extensions;
+                return [...eclipse_extensions, EditorView.theme({"&": { backgroundColor: "#FFFFFF" }})];
             default:
-                return none_extensions; 
+                return [...none_extensions, EditorView.theme({"&": { backgroundColor: "var(--bg)" }})]; 
         }
     }
 
