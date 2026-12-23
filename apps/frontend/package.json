@@ -5,6 +5,7 @@
 	"type": "module",
 	"scripts": {
 		"dev": "vite dev",
+		"prebuild": "node scripts/prebuild.js",
 		"build": "npm run lezer && vite build",
 		"lezer": "npx lezer-generator src/lib/editor/pseudo.grammar -o src/lib/editor/pseudo.js",
 		"check-types": "tsc --noEmit",
@@ -33,6 +34,7 @@
 		"@sveltejs/adapter-static": "^3.0.10",
 		"@sveltejs/kit": "^2.47.1",
 		"@sveltejs/vite-plugin-svelte": "^6.2.1",
+		"ignore": "^7.0.18",
 		"mdsvex": "^0.12.6",
 		"svelte": "^5.41.0",
 		"svelte-check": "^4.3.3",
