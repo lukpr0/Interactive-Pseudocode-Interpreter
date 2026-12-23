@@ -4,6 +4,19 @@
 </div>
 
 {#snippet editor()}
+    <div>
+        <select onchange={e => { shared.code = e.target!.value; changeCode()}}>
+            {#each data.groups as group}
+                <optgroup label="{group.name}">
+                    {#each group.algos as algo}
+                    <option value={algo.code}>{algo.name}</option>
+                    {/each}
+                </optgroup>
+            {/each}
+        </select>
+        <input type="text" placeholder="name">
+        <button>save</button>
+    </div>
     <Codemirror bind:value={shared.code} vimMode={shared.vimMode} errors={shared.errorLocations} onchange={changeCode} bind:colors={shared.colors}></Codemirror>
 {/snippet}
 
@@ -27,6 +40,7 @@
     import { TypstVisitor } from "./typstVisitor";
     import { LatexVisitor } from "./latexVisitor";
     import Guide from "./Guide.md";
+    import data from "$lib/assets/algorithms.json"
 
     let { changeCode } = $props();
 
