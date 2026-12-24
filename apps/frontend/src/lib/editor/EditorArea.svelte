@@ -5,17 +5,24 @@
 
 {#snippet editor()}
     <div>
-        <select onchange={e => { shared.code = e.target!.value; changeCode()}}>
+        <select onchange={changeSelect} bind:value={selectValue}>
+            <option value={USERCONTENT}>none</option>
             {#each data.groups as group}
                 <optgroup label="{group.name}">
                     {#each group.algos as algo}
-                    <option value={algo.code}>{algo.name}</option>
+                    <option value={algo.name}>{algo.name}</option>
                     {/each}
                 </optgroup>
             {/each}
+            <optgroup label="locally saved">
+                {#each localAlgorithms as algorithm (algorithm.name) }
+                    <option value={algorithm.name}>{algorithm.name.replace("local.", "")}</option>
+                {/each}
+            </optgroup>
         </select>
-        <input type="text" placeholder="name">
-        <button>save</button>
+        <input type="text" placeholder="name" bind:value={saveName}>
+        <button onclick={saveToLocal} title="save current code to local storage">save</button>
+        <button onclick={deleteLocal} title="delete currently selected script from local storage">delete</button>
     </div>
     <Codemirror bind:value={shared.code} vimMode={shared.vimMode} errors={shared.errorLocations} onchange={changeCode} bind:colors={shared.colors}></Codemirror>
 {/snippet}
@@ -42,7 +49,15 @@
     import Guide from "./Guide.md";
     import data from "$lib/assets/algorithms.json"
 
+    const USERCONTENT = "user-content";
     let { changeCode } = $props();
+
+    let user = $state("");
+    let selectValue = $state(USERCONTENT);
+    let previousValue = $state(USERCONTENT);
+    let saveName = $state("");
+
+    let localAlgorithms = $state(loadLocal())
 
     const items = [
         {
@@ -66,6 +81,65 @@
             component: guide 
         },
     ]
+
+    function changeSelect(e: Event) {
+        let value = (e.target as HTMLSelectElement)?.value;
+
+        if (!value) {
+            console.error("no value in event")
+            return;
+        }
+
+        if (value == USERCONTENT) {
+            shared.code = user;
+            previousValue = value;
+            return;
+        }
+
+        if (previousValue == USERCONTENT) {
+            user = shared.code;
+        }
+
+        previousValue = value;
+
+        let algorithm;
+        if (value.startsWith("local.")) {
+            algorithm = localAlgorithms.find(v => v.name == value);
+        } else {
+            algorithm = data.groups
+                .map(group => group.algos.find(v => v.name == value))
+                .filter(v => v)[0];
+        }
+        shared.code = algorithm?.code ?? "";
+    }
+
+    function loadLocal(): {name: string, code: string}[] {
+        const algorithmsJSON = localStorage.getItem("algorithms");
+        const algorithms = algorithmsJSON ? JSON.parse(algorithmsJSON) : []
+        return algorithms;
+    }
+
+    function saveToLocal(_: Event) {
+        if (saveName == "") return; 
+        const name =  `local.${saveName}`;
+        const index = localAlgorithms.findIndex(v => v.name == name)
+        if (index > 0) {
+            localAlgorithms[index].code = shared.code;
+        } else {
+            localAlgorithms.push({
+                name,
+                code: shared.code
+            });
+        }
+        localStorage.setItem("algorithms", JSON.stringify(localAlgorithms))
+    }
+
+    function deleteLocal(_: Event) {
+        if (!selectValue.startsWith("local.")) return;
+        const index = localAlgorithms.findIndex(v => v.name == selectValue);
+        localAlgorithms.splice(index, 1);
+        localStorage.setItem("algorithms", JSON.stringify(localAlgorithms));
+    }
 
 </script>
 
