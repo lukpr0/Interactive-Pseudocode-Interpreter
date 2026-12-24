@@ -23,6 +23,9 @@
         <input type="text" placeholder="name" bind:value={saveName}>
         <button onclick={saveToLocal} title="save current code to local storage">save</button>
         <button onclick={deleteLocal} title="delete currently selected script from local storage">delete</button>
+        <button onclick={share} popovertarget="clipboard-info" id="share-btn">share</button>
+        <input type="text" bind:value={shared.shareLink}>
+        <p id="clipboard-info" popover>copied to clipboard</p>
     </div>
     <Codemirror bind:value={shared.code} vimMode={shared.vimMode} errors={shared.errorLocations} onchange={changeCode} bind:colors={shared.colors}></Codemirror>
 {/snippet}
@@ -48,6 +51,8 @@
     import { LatexVisitor } from "./latexVisitor";
     import Guide from "./Guide.md";
     import data from "$lib/assets/algorithms.json"
+    import { page } from "$app/state";
+    import { Codeli } from "../assets/codeli";
 
     const USERCONTENT = "user-content";
     let { changeCode } = $props();
@@ -140,6 +145,20 @@
         localAlgorithms.splice(index, 1);
         localStorage.setItem("algorithms", JSON.stringify(localAlgorithms));
     }
+    
+    function share(_: Event) {
+        const url = new URL(page.url.href.replace(page.url.search, ''))
+
+        const [compressed, size] = Codeli.compress(shared.code)
+        const encoded = Codeli.numsToStr(compressed, size)
+
+        url.searchParams.append('code', encoded)
+        url.searchParams.append('size', size.toString())
+        const urlString = url.toString();
+        shared.shareLink = urlString
+        setTimeout(() => document.getElementById("clipboard-info")?.hidePopover(), 750);
+        navigator.clipboard.writeText(urlString)
+    }
 
 </script>
 
@@ -149,5 +168,15 @@
         grid-column: span 7;
         grid-row: span 6;
         overflow: auto;
+    }
+
+    #share-btn {
+        anchor-name: --share-button;
+    }
+
+    #clipboard-info {
+        position-anchor: --share-button;
+        position-area: bottom span-right;
+        margin-top: 8px;
     }
 </style>

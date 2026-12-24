@@ -11,7 +11,7 @@
     //https://v3.vitejs.dev/guide/features.html#web-workers
     import Worker from '$lib/background/interpreterWorker?worker&inline'
     import { page } from "$app/state";
-    import { Codeli } from "$lib/settings/codeli";
+    import { Codeli } from "$lib/assets/codeli";
     import EditorArea from "$lib/editor/EditorArea.svelte";
     import DebugArea from "$lib/debug/DebugArea.svelte";
     import OutputArea from "$lib/output/OutputArea.svelte";
