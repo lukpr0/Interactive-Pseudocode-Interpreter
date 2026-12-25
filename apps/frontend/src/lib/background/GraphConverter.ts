@@ -190,10 +190,10 @@ function getNodes(graph: PseudoDict): string[] {
     let names = [];
     for (const slot of graph.keys.values()) {
         let value = slot.value;
-        if (value.type == Type.String) {
-            let name = value.value;
+        if (isIntOrString(value.type)) {
+            let name = value.toString(); 
             names.push(name);
-        }
+        }  
     }
     return names;
 }

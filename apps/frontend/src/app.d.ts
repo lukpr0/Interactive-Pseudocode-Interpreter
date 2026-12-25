@@ -8,6 +8,9 @@ declare global {
 		// interface PageState {}
 		// interface Platform {}
 	}
+	const __INTERPRETER_VERSION__: string
+	const __PARSER_VERSION__: string
+	const __FRONTEND_VERSION__: string 
 }
 
 export {};

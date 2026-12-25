@@ -10,10 +10,6 @@
             <input type="button" value="step" onclick={ stepInterpreter } disabled={shared.interpreterState != InterpreterState.READY}>
             <input type="button" value="reset" onclick={ resetInterpreter }>
         </div>
-        <div class="flex">
-            <input type="button" value="share" onclick={share}>
-            <input type="text" bind:value={shared.shareLink}>
-        </div>
     </div>
     <div class="flex-item">
         <Option name="vim-mode" bind:checked={shared.vimMode}>Enable vim mode</Option>
@@ -36,11 +32,9 @@
 </div>
 
 <script lang="ts">
-    import { page } from "$app/state";
     import { InterpreterState } from "$lib/shared/interpreterState";
     import Option from "$lib/shared/Option.svelte";
     import { shared } from "$lib/shared/state.svelte";
-    import { Codeli } from "./codeli";
 
     let {
         runInterpreter = undefined,
@@ -52,16 +46,6 @@
         resetInterpreter?: ((e: Event) => void)
      } = $props();
 
-    function share(_: Event) {
-        const url = new URL(page.url.href.replace(page.url.search, ''))
-
-        const [compressed, size] = Codeli.compress(shared.code)
-        const encoded = Codeli.numsToStr(compressed, size)
-
-        url.searchParams.append('code', encoded)
-        url.searchParams.append('size', size.toString())
-        shared.shareLink = url.toString()
-    }
 
 </script>
 

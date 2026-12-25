@@ -1,0 +1,27 @@
+graph := [
+  [0,0,0,0,0],
+  [1,0,1,0,0],
+  [0,0,0,1,0],
+  [1,0,0,0,0],
+  [1,1,1,1,0],
+]
+
+function Warshall(graph)
+  for i in 0 .. len(graph) do
+    graph[i][i] := 1
+  end
+  for k in 0 .. len(graph) do
+    for i in 0 .. len(graph) do
+      if graph[i][k] = 1 then
+        for j in 0 .. len(graph) do
+          if graph[k][j] = 1 then
+            graph[i][j] := 1
+          end
+        end
+      end
+    end
+  end
+end
+
+
+Warshall(graph)

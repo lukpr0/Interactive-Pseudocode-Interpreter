@@ -7,7 +7,7 @@
     import { basicSetup, EditorView } from "codemirror";
     import { indentWithTab } from "@codemirror/commands";
     import { vim } from "@replit/codemirror-vim";
-    import { combineConfig, Compartment, EditorState, type Extension } from "@codemirror/state";
+    import { Compartment, EditorState, type Extension } from "@codemirror/state";
     import { onMount } from "svelte";
     import { lintGutter, setDiagnostics } from "@codemirror/lint"
     import type ErrorInformation from "../shared/errorLocation";
@@ -93,7 +93,7 @@
     const colorCompartment = new Compartment()
     const colorPlugin = colorCompartment.of([])
 
-    const state = EditorState.create({
+    const editorState = EditorState.create({
         doc: value,
         extensions: [
             basicSetup,
@@ -117,38 +117,49 @@
         ],
     });
 
-    let view: EditorView;
+    let view: EditorView | undefined = $state();
     onMount(() => {
-        view = new EditorView({state, parent: container});
+        view = new EditorView({state: editorState, parent: container});
     })
 
     $effect(
-        () => view.dispatch({
+        () => {
+
+            if (!view) return;
+            const old = view.state.doc.toString()
+            if (old == value) return;
+
+            view?.dispatch({changes: {from: 0, to: view.state.doc.length, insert: value}})
+        }
+    )
+
+    $effect(
+        () => view!.dispatch({
             effects: [vimCompartment.reconfigure(vimMode ? vim() : [])]
         })
     )
 
     $effect(
-        () => view.dispatch({
+        () => view!.dispatch({
             effects: [themeCompartment.reconfigure(shared.darkMode ? darkTheme : lightTheme)]
         })
     )
 
     $effect(
-        () =>  view.dispatch({
+        () =>  view!.dispatch({
             effects: [colorCompartment.reconfigure(selectColortheme(colors))]
         })
     )
     
     $effect(
         () => {
-            let specs = [setDiagnostics(state, errors.map(error => { return {
+            let specs = [setDiagnostics(editorState, errors.map(error => { return {
                 from: error.start,
                 to: error.stop+1,
                 severity: "error",
                 message: error.text
             }}))]
-            view.dispatch(...specs)
+            view!.dispatch(...specs)
         }
     )
 
