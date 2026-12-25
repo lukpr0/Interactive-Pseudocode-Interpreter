@@ -7,32 +7,37 @@
     import { basicSetup, EditorView } from "codemirror";
     import { indentWithTab } from "@codemirror/commands";
     import { vim } from "@replit/codemirror-vim";
-    import { Compartment, EditorState } from "@codemirror/state";
+    import { Compartment, EditorState, type Extension } from "@codemirror/state";
     import { onMount } from "svelte";
     import { lintGutter, setDiagnostics } from "@codemirror/lint"
     import type ErrorInformation from "../shared/errorLocation";
     import { shared } from "$lib/shared/state.svelte";
+    import { parser } from "./pseudo";
+    import { code_extensions, monokai_extensions, eclipse_extensions, pseudoHighlighting, none_extensions } from "./highlight";
+    import { LanguageSupport, LRLanguage } from "@codemirror/language";
 
     let {
         onchange = () => {},
         value = $bindable(''),
         vimMode = $bindable(false),
-        errors = []
+        errors = [],
+        colors = $bindable("none"),
     }: {
         onchange: () => void,
         value: string,
         vimMode: boolean,
-        errors: ErrorInformation[]
+        errors: ErrorInformation[],
+        colors: string
     } = $props();
 
     let container: HTMLElement;
     const vimCompartment = new Compartment()
     const vimPlugin = vimCompartment.of([])
+    
 
     const baseTheme = EditorView.theme({
         "&": {
             color: "var(--text)",
-            backgroundColor: "var(--bg)"
         },
         ".cm-content": {
             caretColor: "var(--text-mute)"
@@ -53,24 +58,53 @@
         }
     })
 
+    const fontSizeTheme = EditorView.theme({
+        "&": {
+            fontSize: "11pt"
+        }
+    });
+
     const darkTheme = EditorView.theme({
     }, {dark: true})
     
     const lightTheme = EditorView.theme({
     }, {dark: false})
+
+    let parserWithMetadata = parser.configure({
+        props: [
+            pseudoHighlighting,
+        ]
+    });
+
+    const pseudoLanguage = LRLanguage.define({
+        parser: parserWithMetadata,
+        languageData: {
+            commentTokens: {line: ";"}
+        }
+    })
+
+    function pseudo() {
+        return new LanguageSupport(pseudoLanguage, [])
+    }
     
     const themeCompartment = new Compartment()
     const themePlugin = themeCompartment.of([])
+    
+    const colorCompartment = new Compartment()
+    const colorPlugin = colorCompartment.of([])
 
-    const state = EditorState.create({
+    const editorState = EditorState.create({
         doc: value,
         extensions: [
             basicSetup,
             vimPlugin,
             baseTheme,
+            fontSizeTheme,
             themePlugin,
             lintGutter(),
             highlightWhitespace(),
+            pseudo(),
+            colorPlugin,
             EditorView.updateListener.of(v => {
                 if (v.docChanged) {
                     value = v.state.doc.toString()
@@ -83,34 +117,65 @@
         ],
     });
 
-    let view: EditorView;
+    let view: EditorView | undefined = $state();
     onMount(() => {
-        view = new EditorView({state, parent: container});
+        view = new EditorView({state: editorState, parent: container});
     })
 
     $effect(
-        () => view.dispatch({
+        () => {
+
+            if (!view) return;
+            const old = view.state.doc.toString()
+            if (old == value) return;
+
+            view?.dispatch({changes: {from: 0, to: view.state.doc.length, insert: value}})
+        }
+    )
+
+    $effect(
+        () => view!.dispatch({
             effects: [vimCompartment.reconfigure(vimMode ? vim() : [])]
         })
     )
 
     $effect(
-        () => view.dispatch({
+        () => view!.dispatch({
             effects: [themeCompartment.reconfigure(shared.darkMode ? darkTheme : lightTheme)]
+        })
+    )
+
+    $effect(
+        () =>  view!.dispatch({
+            effects: [colorCompartment.reconfigure(selectColortheme(colors))]
         })
     )
     
     $effect(
         () => {
-            let specs = [setDiagnostics(state, errors.map(error => { return {
+            let specs = [setDiagnostics(editorState, errors.map(error => { return {
                 from: error.start,
                 to: error.stop+1,
                 severity: "error",
                 message: error.text
             }}))]
-            view.dispatch(...specs)
+            view!.dispatch(...specs)
         }
     )
+
+    function selectColortheme(color: string): Extension[] {
+        switch (color) {
+            case "code":
+                return [...code_extensions, EditorView.theme({"&": { backgroundColor: "#1E1E1E" }})];
+            case "monokai":
+                return [...monokai_extensions, EditorView.theme({"&": { backgroundColor: "#272822" }})];
+            case "eclipse":
+                return [...eclipse_extensions, EditorView.theme({"&": { backgroundColor: "#FFFFFF" }})];
+            default:
+                return [...none_extensions, EditorView.theme({"&": { backgroundColor: "var(--bg)" }})]; 
+        }
+    }
+
 
 </script>
 

@@ -10,3 +10,4 @@ antlr-*.jar
 .turbo
 coverage/**/*
 .svelte-kit
+apps/frontend/src/lib/assets/algorithms.json

@@ -1,0 +1,56 @@
+graph := [
+  0: [2, 6],
+  1: [3],
+  2: [3, 5],
+  3: [4],
+  4: [],
+  5: [6],
+  6: []
+]
+
+function TopologicalSort(graph)
+  predecessors := Count(graph)
+
+  no_predecessors := []
+  sorted := []
+  for node, count in predecessors do
+    if count = 0 then
+      no_predecessors.push(node)
+    end
+  end
+
+  while len(no_predecessors) > 0 do
+    node := no_predecessors.dequeue()
+    sorted.push(node)
+    for to in graph[node] do
+      predecessors[to] := predecessors[to] - 1
+      if predecessors[to] = 0 then
+        no_predecessors.push(to)
+      end
+    end
+  end
+
+  for count in values(predecessors) do
+    if count > 0 then
+      print("Cycle detected")
+      break
+    end
+  end
+
+  return sorted
+end
+
+function Count(graph)
+  counts := Dict()
+  for node in keys(graph) do
+    counts[node] := 0
+  end
+  for node, edges in graph do
+    for to in edges do
+      counts[to] := counts[to] + 1
+    end
+  end
+  return counts
+end
+
+order := TopologicalSort(graph)

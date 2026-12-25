@@ -1,0 +1,29 @@
+graph := [
+  0: [5],
+  1: [0, 2],
+  2: [3],
+  3: [0, 6],
+  4: [0, 1, 2, 3],
+  5: [1],
+  6: [2]
+]
+
+colors := Dict()
+
+function DepthFirstSearch(graph, start, colors)
+  visited := {}
+  stack := [start]
+  while len(stack) > 0 do
+    u := stack.pop()
+    colors[u] := "red"
+    for neighbour in graph[u] do
+      if not neighbour in visited then
+        stack.push(neighbour)
+        colors[neighbour] := "blue"
+      end
+    end
+    visited := visited union { u }
+  end
+end
+
+DepthFirstSearch(graph, 4, colors)
