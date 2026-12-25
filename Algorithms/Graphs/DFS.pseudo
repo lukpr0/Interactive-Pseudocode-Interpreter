@@ -1,11 +1,11 @@
 graph := [
-  "0": ["5"],
-  "1": ["0", "2"],
-  "2": ["3"],
-  "3": ["0", "6"],
-  "4": ["0", "1", "2", "3"],
-  "5": ["1"],
-  "6": ["2"]
+  0: [5],
+  1: [0, 2],
+  2: [3],
+  3: [0, 6],
+  4: [0, 1, 2, 3],
+  5: [1],
+  6: [2]
 ]
 
 colors := Dict()
@@ -26,4 +26,4 @@ function DepthFirstSearch(graph, start, colors)
   end
 end
 
-DepthFirstSearch(graph, "4", colors)
+DepthFirstSearch(graph, 4, colors)
