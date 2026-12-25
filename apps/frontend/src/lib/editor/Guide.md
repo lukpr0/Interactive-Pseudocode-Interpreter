@@ -70,7 +70,7 @@ Booleans using true and false
 true 
 false
 ```
-Boolean values can be connected with _and_ and _not_.
+Boolean values can be connected with _and_ and _or_.
 ```
 a and b
 x or y
@@ -212,8 +212,8 @@ while condition do
     ...
 end
 ```
-There are repeat-until loops. They stop, when the condition turns true.
 ## Repeat-Until
+There are repeat-until loops. They stop, when the condition turns true.
 ```
 repeat
     ...
@@ -309,7 +309,7 @@ x.f()
 f(x)
 ```
 
-This feature is useful for thing like this.
+This feature is useful for things like this.
 
 ```
 array := []
@@ -328,7 +328,7 @@ end
 ```
 
 Functions create their own scope for variables and can not use variables from outside.
-Functions themselves are global an can be used anywhere, even before they are defined.
+Functions themselves are global and can be used anywhere, even before they are defined.
 If no value is returned, a function will evaluate to nil.
 Functions can only be defined on the root scope.
 
@@ -467,8 +467,8 @@ Outputs the given argument x
 # Constants
 
 There are two constants available:
-- `pi` the mathematical constant 3.1415926535...
-- `infinity`
+- `pi` the mathematical constant &pi; =  3.1415926535...
+- `infinity` (&infin;)
 
 These constants technically aren't constants, you're allowed to overwrite them.
 However, these are not global values. The root scope and every function has their own instance.
@@ -498,7 +498,7 @@ Possible layouts are:
 - set of tuples (edge set)
 - array of arrays (adjacency matrix)
 
-The nodes must be identified with a string.
+The nodes must be identified with a string or an integer.
 Edge list and set have to contain tuples of the node names. A third entry to the tuple can be used for edge weights.
 In an adjacency matrix, 0-values get interpreted as no edge.
 ```
