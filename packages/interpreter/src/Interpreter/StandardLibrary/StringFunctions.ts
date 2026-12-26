@@ -1,6 +1,6 @@
-import { BuiltInTypeError } from "../Errors/index.js";
+import { BuiltInTypeError, PseudoRuntimeError } from "../Errors/index.js";
 import Type from "../Type.js";
-import { PseudoArray, PseudoInteger, PseudoString as PseudoString } from "../Types/index.js";
+import { PseudoArray, PseudoFloat, PseudoInteger, PseudoString as PseudoString } from "../Types/index.js";
 import type { Value } from "../Value.js";
 import BuiltInFunction from "./BuiltInFunction.js";
 
@@ -88,6 +88,26 @@ export class SplitFunction extends BuiltInFunction {
         }
 
         return result;
+    }
+
+}
+
+export class ParseFunction extends BuiltInFunction {
+    constructor() {
+        super(1, 'parse');
+    }
+
+    eval(args: Value[]): Value {
+        if (args[0]?.type != Type.String) {
+            throw new BuiltInTypeError([Type.String], args[0]!.type);
+        }
+        let string = args[0].value; 
+        let number = Number.parseFloat(string);
+        if (Number.isInteger(number)) {
+            return new PseudoInteger(BigInt(number));
+        } else {
+            return new PseudoFloat(number);
+        }
     }
 
 }
