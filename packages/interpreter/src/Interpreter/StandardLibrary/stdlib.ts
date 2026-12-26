@@ -2,7 +2,7 @@ import Slot from "../Slot";
 import { PseudoFloat, PseudoFunction } from "../Types";
 import { ArrayConstructor, ConcatFunction, DequeueFunction, JoinFunction, LengthFunction, PopFunction, PushFunction, ReverseFunction } from "./ArrayFunctions";
 import { DictConstructor, DictKeys, DictValues } from "./DictFunctions";
-import { ArcCosFunction, ArcSinFunction, ArcTanFunction, CeilFunction, CosFunction, FloorFunction, MaxFunction, MinFunction, PowFunction, SinFunction, SquarerootFunction, TanFunction } from "./MathFunctions";
+import { ArcCosFunction, ArcSinFunction, ArcTanFunction, CeilFunction, CosFunction, FloorFunction, MaxFunction, MinFunction, PowFunction, RandomFunction, RandomIntFunction, SinFunction, SquarerootFunction, TanFunction } from "./MathFunctions";
 import PrintFunction from "./PrintFunction";
 import { CharFunction, CodepointFunction, ParseFunction, SplitFunction, SubstringFunction } from "./StringFunctions";
 
@@ -29,6 +29,8 @@ export const StandardFunctions = [
     new ArcSinFunction(),
     new ArcCosFunction(),
     new ArcTanFunction(),
+    new RandomFunction(),
+    new RandomIntFunction(),
 
     new CodepointFunction(),
     new CharFunction(),

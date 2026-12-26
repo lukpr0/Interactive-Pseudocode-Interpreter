@@ -192,3 +192,34 @@ export class ArcTanFunction extends BuiltInFunction {
         return new PseudoFloat(value);
     }
 }
+
+export class RandomFunction extends BuiltInFunction {
+    constructor() {
+        super(0, 'random');
+    }
+
+    eval(args: Value[]): Value {
+        const random = Math.random();
+        return new PseudoFloat(random);
+    }
+}
+
+export class RandomIntFunction extends BuiltInFunction {
+    constructor() {
+        super(2, 'randomInt');
+    }
+
+    eval(args: Value[]): Value {
+        if (args[0]?.type != Type.Integer) {
+            throw new BuiltInTypeError([Type.Integer], args[0]!.type)
+        }
+        if (args[1]?.type != Type.Integer) {
+            throw new BuiltInTypeError([Type.Integer], args[1]!.type)
+        }
+        let a = args[0].value;
+        let b = args[1].value;
+
+        const random = Math.random() * Number(b - a + 1n) + Number(a);
+        return new PseudoInteger(BigInt(Math.floor(random)));
+    }
+}
