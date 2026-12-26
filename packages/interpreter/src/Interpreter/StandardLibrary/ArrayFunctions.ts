@@ -131,3 +131,29 @@ export class JoinFunction extends BuiltInFunction {
         return new PseudoString(result);
     }
 }
+
+export class ReverseFunction extends BuiltInFunction {
+    constructor() {
+        super(1, 'reverse');
+    }
+
+    eval(args: Value[]) {
+        const arg = args[0];
+        if (arg?.type != Type.Array && arg?.type != Type.String) {
+            throw new BuiltInTypeError([Type.Array, Type.String], arg!.type);
+        }
+        if (arg!.type == Type.Array) {
+            let array = arg.value;
+            const reversed = new PseudoArray();
+            for (let i = array.length - 1; i >= 0; i--) {
+                reversed.push(array[i]?.value!);
+            }
+            return reversed;
+        }
+        let string = arg.value
+            .split("")
+            .reverse()
+            .join("");
+        return new PseudoString(string);
+    }
+}
