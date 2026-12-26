@@ -15,6 +15,21 @@ enum Type {
     Nil
 }
 
+export const ALL_TYPES = [
+    Type.Integer,
+    Type.Float,
+    Type.Boolean,
+    Type.Array,
+    Type.Set,
+    Type.Dict,
+    Type.Tuple,
+    Type.Function, 
+    Type.Iterator,
+    Type.Object,
+    Type.String,
+    Type.Nil
+]
+
 export default Type;
 
 export function typeToString(type: Type): string {

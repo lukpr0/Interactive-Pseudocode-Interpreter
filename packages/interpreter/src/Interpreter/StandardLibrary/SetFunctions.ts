@@ -1,19 +1,16 @@
-import { BuiltInTypeError } from "../Errors";
 import Type from "../Type.js";
-import { PseudoNil } from "../Types";
+import { PseudoNil, PseudoSet } from "../Types";
 import type { Value } from "../Value.js";
 import BuiltInFunction from "./BuiltInFunction.js";
 
 export class TakeFunction extends BuiltInFunction {
     constructor() {
-        super(1, 'take');
+        super('take', [[Type.Set]]);
     }
 
-    eval(args: Value[]): Value {
-        if (args[0]?.type != Type.Set) {
-            throw new BuiltInTypeError([Type.Set], args[0]?.type!);
-        }
-        let set = args[0].values;
+    implementation(args: Value[]): Value {
+        const arg = args[0] as PseudoSet;
+        let set = arg.values;
         let entry = set.entries().next();
         if (entry.value) {
             const key = entry.value[0];

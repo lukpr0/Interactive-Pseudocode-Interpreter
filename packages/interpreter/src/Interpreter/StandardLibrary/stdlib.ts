@@ -9,8 +9,8 @@ import { CharFunction, CodepointFunction, ParseFunction, SplitFunction, Substrin
 
 export const StandardFunctions = [
     new PrintFunction(),
-    new LengthFunction(),
     new ArrayConstructor(),
+    new LengthFunction(),
     new PushFunction(),
     new PopFunction(),
     new DequeueFunction(),

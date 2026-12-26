@@ -960,8 +960,8 @@ export default class InterpretingVisitor implements Visitor<Generator<void>> {
     }
 
     private *handleBuiltInFunction(func: BuiltInFunction, args: ExprTree[], location: NodeLocation): Generator<void> {
-        if (args.length != func.argsCount) {
-            const message = `wrong number of parameters, ${func.name} expects ${func.argsCount} paramters, got ${args.length}`;
+        if (args.length != func.getArgCount()) {
+            const message = `wrong number of parameters, ${func.name} expects ${func.getArgCount()} paramters, got ${args.length}`;
             throw new PseudoTypeError(message, location)
         }
         const argValues = [];
