@@ -4,6 +4,7 @@ import { ArrayConstructor, ConcatFunction, DequeueFunction, JoinFunction, Length
 import { DictConstructor, DictKeys, DictValues } from "./DictFunctions";
 import { ArcCosFunction, ArcSinFunction, ArcTanFunction, CeilFunction, CosFunction, FloorFunction, MaxFunction, MinFunction, PowFunction, RandomFunction, RandomIntFunction, SinFunction, SquarerootFunction, TanFunction } from "./MathFunctions";
 import PrintFunction from "./PrintFunction";
+import { TakeFunction } from "./SetFunctions";
 import { CharFunction, CodepointFunction, ParseFunction, SplitFunction, SubstringFunction } from "./StringFunctions";
 
 export const StandardFunctions = [
@@ -16,6 +17,8 @@ export const StandardFunctions = [
     new ConcatFunction(),
     new JoinFunction(),
     new ReverseFunction(),
+
+    new TakeFunction(),
 
     new FloorFunction(),
     new CeilFunction(),
