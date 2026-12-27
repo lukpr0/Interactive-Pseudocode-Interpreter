@@ -10,8 +10,8 @@ export class TakeFunction extends BuiltInFunction {
 
     implementation(args: Value[]): Value {
         const arg = args[0] as PseudoSet;
-        let set = arg.values;
-        let entry = set.entries().next();
+        const set = arg.values;
+        const entry = set.entries().next();
         if (entry.value) {
             const key = entry.value[0];
             const value = entry.value[1].value;

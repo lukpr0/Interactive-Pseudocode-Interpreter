@@ -1,4 +1,3 @@
-import type { Token } from "antlr4"
 import type NodeLocation from "../../AST/NodeLocations";
 
 export class PseudoRuntimeError extends Error {

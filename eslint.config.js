@@ -9,7 +9,19 @@ export default defineConfig([
     extends: ["js/recommended"],
     languageOptions: {
       globals: {...globals.browser, ...globals.node}
-    } 
+    },
+    rules: {
+      "no-unused-vars": "off",
+      "@typescript-eslint/no-unused-vars": [
+        "warn",
+        {
+          varsIgnorePattern: "^_",
+          argsIgnorePattern: "^_",
+          caughtErrorsIgnorePattern: "^_",
+          destructuredArrayIgnorePattern: "^_",
+        }
+      ]
+    }
   },
   tseslint.configs.recommended,
   globalIgnores([

@@ -172,7 +172,7 @@ export function asKey(value: Value, seen: Set<object> = new Set()): string {
                 type: Type.Object,
                 value: value.values.entries()
                     .toArray()
-                    .sort(([a, ar], [b, br]) => a.localeCompare(b))
+                    .sort(([a, _ar], [b, _br]) => a.localeCompare(b))
                     .map(([key, slot]) => `${key}:${asKey(slot.value, seen)}`)
             });
         case Type.Function:

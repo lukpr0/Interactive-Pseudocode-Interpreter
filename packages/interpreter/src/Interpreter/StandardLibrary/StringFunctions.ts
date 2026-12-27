@@ -79,8 +79,8 @@ export class ParseFunction extends BuiltInFunction {
     }
 
     implementation(args: Value[]): Value {
-        let string = args[0] as PseudoString; 
-        let number = Number.parseFloat(string.value);
+        const string = args[0] as PseudoString; 
+        const number = Number.parseFloat(string.value);
         if (Number.isInteger(number)) {
             return new PseudoInteger(BigInt(number));
         } else {

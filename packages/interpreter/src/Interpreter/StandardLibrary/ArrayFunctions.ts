@@ -130,14 +130,14 @@ export class ReverseFunction extends BuiltInFunction {
     implementation(args: Value[]) {
         const arg = args[0] as PseudoArray | PseudoString;
         if (arg!.type == Type.Array) {
-            let array = arg.value;
+            const array = arg.value;
             const reversed = new PseudoArray();
             for (let i = array.length - 1; i >= 0; i--) {
                 reversed.push(array[i]?.value!);
             }
             return reversed;
         }
-        let string = arg.value
+        const string = arg.value
             .split("")
             .reverse()
             .join("");

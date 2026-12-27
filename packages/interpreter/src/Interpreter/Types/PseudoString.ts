@@ -28,7 +28,7 @@ export default class PseudoString {
     }
     
     get(right: number): PseudoString {
-        let char = this.value.at(right)
+        const char = this.value.at(right)
         if (char) {
             return new PseudoString(char);
         }

@@ -169,8 +169,8 @@ export class RandomIntFunction extends BuiltInFunction {
     }
 
     implementation(args: Value[]): Value {
-        let a = (args[0] as PseudoInteger).value;
-        let b = (args[1] as PseudoInteger).value;
+        const a = (args[0] as PseudoInteger).value;
+        const b = (args[1] as PseudoInteger).value;
 
         const random = Math.random() * Number(b - a + 1n) + Number(a);
         return new PseudoInteger(BigInt(Math.floor(random)));

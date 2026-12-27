@@ -1,5 +1,4 @@
 import type { FunctionTree } from "../../AST";
-import { PseudoRuntimeError } from "../Errors";
 import type { BuiltInFunction } from "../StandardLibrary";
 import Type from "../Type";
 
