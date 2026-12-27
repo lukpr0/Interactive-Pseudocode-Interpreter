@@ -116,6 +116,20 @@
         line(end, tipEnd2);
     }
 
+    function label(from: Point, to: Point, label: string) {
+        let d = delta(from, to);
+        let mid = point((from.x + to.x)/2, (from.y + to.y)/2);
+        let offsetDir = point(1, -d.x/d.y);
+        let sign = d.y > 0 ? 1 : -1;
+        let factor = 15;
+        let offset = scale(offsetDir, sign * factor / length(offsetDir));
+        let cp = translate(mid, offset)
+        let text = ctx.measureText(label);
+            ctx.fillStyle = "black";
+            ctx.lineWidth = 1;
+            ctx.font = "25px sans-serif";
+        ctx.fillText(label, cp.x - text.width/2, cp.y + text.emHeightAscent/2);
+    }
 
     function drawGraph(G: Graph, positions: Map<Node, Vector>) {
         ctx.lineWidth = 3;
@@ -125,7 +139,8 @@
         for (const edge of G.allEdges()) {
             let fromPosition = positions.get(edge.from)!;
             let toPosition = positions.get(edge.to)!;
-            ctx.strokeStyle = edge.color ?? "black"
+            ctx.strokeStyle = edge.color ?? "black";
+            label(fromPosition, toPosition, `${edge.distance}`);
             ctx.lineWidth = 3;
             if (!directedGraph) {
                 line(fromPosition, toPosition);
@@ -192,3 +207,5 @@
 
 
 </script>
+
+
