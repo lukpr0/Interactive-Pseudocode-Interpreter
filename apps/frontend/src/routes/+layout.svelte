@@ -1,7 +1,7 @@
 <script lang="ts">
-    import favicon from '$lib/assets/favicon.png';
-    import { shared } from '$lib/shared/state.svelte';
-    import '$lib/shared/main.css'
+    import favicon from '#lib/assets/favicon.png';
+    import { shared } from '#lib/shared/state.svelte.ts';
+    import '#lib/shared/main.css'
     let { children } = $props();
     $effect(() => {
         if (shared.darkMode) {

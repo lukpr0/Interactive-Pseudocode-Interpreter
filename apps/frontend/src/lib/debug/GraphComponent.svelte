@@ -5,7 +5,7 @@
 <script lang="ts">
     import { onMount } from "svelte";
     import { Graph, SimulatedAnnealingSolver, Vector, Node } from "@interactive-pseudo/graph";
-    import { shared } from "$lib/shared/state.svelte";
+    import { shared } from "#lib/shared/state.svelte.ts";
     import type { Solver } from "@interactive-pseudo/graph/dist/Solver";
 
     let { graph }: { graph: Graph } = $props()

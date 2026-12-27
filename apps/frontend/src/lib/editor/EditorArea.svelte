@@ -44,13 +44,13 @@
 
 <script lang="ts">
     import Codemirror from "./Codemirror.svelte";
-    import { shared } from "$lib/shared/state.svelte";
+    import { shared } from "#lib/shared/state.svelte.ts";
     import TabGroup from "../shared/TabGroup.svelte";
     import MarkupArea from "./MarkupArea.svelte";
     import { TypstVisitor } from "./typstVisitor";
     import { LatexVisitor } from "./latexVisitor";
     import Guide from "./Guide.md";
-    import data from "$lib/assets/algorithms.json"
+    import data from "#lib/assets/algorithms.json"
     import { page } from "$app/state";
     import { Codeli } from "../assets/codeli";
 

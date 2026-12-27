@@ -6,9 +6,9 @@
 </div>
 
 <script lang="ts">
-    import Option from "$lib/shared/Option.svelte";
-    import { parserChain } from "$lib/shared/ParserChain";
-    import { shared } from "$lib/shared/state.svelte";
+    import Option from "#lib/shared/Option.svelte";
+    import { parserChain } from "#lib/shared/ParserChain.ts";
+    import { shared } from "#lib/shared/state.svelte.ts";
     import type { MarkupGenerationVisitor } from "./markupGenerationVisitor";
 
     let checked = $state(true);

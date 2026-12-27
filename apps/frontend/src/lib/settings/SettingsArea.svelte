@@ -32,9 +32,9 @@
 </div>
 
 <script lang="ts">
-    import { InterpreterState } from "$lib/shared/interpreterState";
-    import Option from "$lib/shared/Option.svelte";
-    import { shared } from "$lib/shared/state.svelte";
+    import { InterpreterState } from "#lib/shared/interpreterState.ts";
+    import Option from "#lib/shared/Option.svelte";
+    import { shared } from "#lib/shared/state.svelte.ts";
 
     let {
         runInterpreter = undefined,
