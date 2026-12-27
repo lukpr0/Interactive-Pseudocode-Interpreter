@@ -1,6 +1,7 @@
-import Type from "../Type.js";
+import Type, { ALL_TYPES } from "../Type.js";
 import PseudoArray from "../Types/PseudoArray.js";
 import PseudoDict from "../Types/PseudoDict.js";
+import PseudoNil from "../Types/PseudoNil.js";
 import type { Value } from "../Value.js";
 import BuiltInFunction from "./BuiltInFunction.js";
 
@@ -42,5 +43,18 @@ export class DictValues extends BuiltInFunction {
             keys.push(key.value);
         }
         return keys;
+    }
+}
+
+export class DeleteFunction extends BuiltInFunction {
+    constructor() {
+        super('delete', [[Type.Dict], ALL_TYPES]);
+    }
+
+    implementation(args: Value[]): Value {
+        const dict = args[0] as PseudoDict;
+        const value = args[1] as Value;
+        dict.delete(value);
+        return new PseudoNil();
     }
 }

@@ -1,7 +1,7 @@
 import Slot from "../Slot";
 import { PseudoFloat, PseudoFunction } from "../Types";
 import { ArrayConstructor, ConcatFunction, DequeueFunction, JoinFunction, LengthFunction, PopFunction, PushFunction, ReverseFunction } from "./ArrayFunctions";
-import { DictConstructor, DictKeys, DictValues } from "./DictFunctions";
+import { DeleteFunction, DictConstructor, DictKeys, DictValues } from "./DictFunctions";
 import { ArcCosFunction, ArcSinFunction, ArcTanFunction, CeilFunction, CosFunction, FloorFunction, MaxFunction, MinFunction, PowFunction, RandomFunction, RandomIntFunction, SinFunction, SquarerootFunction, TanFunction } from "./MathFunctions";
 import PrintFunction from "./PrintFunction";
 import { TakeFunction } from "./SetFunctions";
@@ -44,6 +44,7 @@ export const StandardFunctions = [
     new DictConstructor(),
     new DictKeys(),
     new DictValues(),
+    new DeleteFunction(),
 ].map(f => { return { name: f.name, value: new Slot(new PseudoFunction(f)) }; });
 
 export const StandardConstants = [
