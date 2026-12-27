@@ -12,6 +12,8 @@
 
     const [WIDTH, HEIGHT] = [1280, 1000];
 
+    type Point = { x: number, y: number };
+
     let canvas: HTMLCanvasElement;
     let ctx: CanvasRenderingContext2D;
     let solver: Solver | undefined;
@@ -55,44 +57,85 @@
         ctx.stroke();
     }
 
-    function line(fromX: number, fromY: number, toX: number, toY: number) {
+    function line(from: Point, to: Point) {
         ctx.beginPath();
-        ctx.moveTo(fromX, fromY);
-        ctx.lineTo(toX, toY);
+        ctx.moveTo(from.x, from.y);
+        ctx.lineTo(to.x, to.y);
         ctx.stroke();
     }
     
-    function arrow(fromX: number, fromY: number, toX: number, toY: number) {
-        let dx = (toX - fromX)
-        let dy = (toY - fromY)
-        let length = Math.sqrt(dx**2 + dy**2)
-        let endX = toX - 30 * dx / length
-        let endY = toY - 30 * dy / length
-        line(fromX, fromY, endX, endY);
-        let something = 30 / Math.sqrt(dx**2 + dy**2)
-        let alpha = 5 * Math.PI / 6
-        let beta = -5 * Math.PI / 6
-        let sina = Math.sin(alpha)
-        let cosa = Math.cos(alpha)
-        let sinb = Math.sin(beta)
-        let cosb = Math.cos(beta)
-        line(endX, endY, endX + (dx * cosa - dy * sina) * something, endY + (dx * sina + dy * cosa) * something )
-        line(endX, endY, endX + (dx * cosb - dy * sinb) * something, endY + (dx * sinb + dy * cosb) * something )
+    function curve(from: Point, to: Point) {
+        ctx.beginPath();
+        ctx.moveTo(from.x, from.y);
+        const d = delta(from, to)
+        const firstThird = point((2*from.x + to.x)/3, (2*from.y + to.y)/3)
+        const secondThird = point((from.x + 2*to.x)/3, (from.y + 2*to.y)/3)
+        const factor = 0.08;
+        const offsetDir = {x: 1, y: -d.x/d.y};
+        const sign = d.y > 0 ? 1 : - 1; //make curving direction equal for all curves
+        const offset = scale(offsetDir, sign*factor/length(offsetDir) * length({x: d.x, y: d.y}))
+        const cp1 = translate(offset, firstThird);
+        const cp2 = translate(offset, secondThird);
+        ctx.bezierCurveTo(cp1.x, cp1.y, cp2.x, cp2.y, to.x, to.y);
+        ctx.stroke();
     }
+
+    
+    function curvedArrow(from: Point, to: Point) {
+        let d = delta(from, to);
+        let len = length(d);
+        let end = translate(to, scale(d, -30/len));
+        curve(from, end);
+
+        let mid = point((from.x + 2*to.x)/3, (from.y + 2*to.y)/3)
+        let offsetDir = point(1, -d.x/d.y);
+        let sign = d.y > 0 ? 1 : -1;
+        let factor = 0.08
+        let offset = scale(offsetDir, sign * factor * length(d) / length(offsetDir))
+        let cp = translate(mid, offset)
+
+        let tipDir = delta(cp, to)
+
+        arrowTip(end, tipDir);
+    }
+    
+    function arrow(from: Point, to: Point) {
+        let d = delta(from, to);
+        let len = length(d);
+        let end = translate(to, scale(d, -30/len));
+        line(from, end);
+        arrowTip(end, d)
+    }
+
+    function arrowTip(end: Point, direction: Point) {
+        let alpha = 5 / 6 * Math.PI
+        let tipLineLength = 30 / length(direction);
+        let tipEnd1 = translate(end, scale(rotate(direction, alpha), tipLineLength))
+        let tipEnd2 = translate(end, scale(rotate(direction, -alpha), tipLineLength))
+        line(end, tipEnd1);
+        line(end, tipEnd2);
+    }
+
 
     function drawGraph(G: Graph, positions: Map<Node, Vector>) {
         ctx.lineWidth = 3;
         ctx.fillStyle = "white";
         ctx.fillRect(0, 0, WIDTH, HEIGHT);
+        const directedGraph = G.allEdges().map(edge => edge.to.edges.find(other => other.to == edge.from)).some(x => !x);
         for (const edge of G.allEdges()) {
             let fromPosition = positions.get(edge.from)!;
             let toPosition = positions.get(edge.to)!;
-            let fromX = fromPosition.x
-            let fromY = fromPosition.y
-            let toX = toPosition.x
-            let toY = toPosition.y
             ctx.strokeStyle = edge.color ?? "black"
-            arrow(fromX, fromY, toX, toY);
+            ctx.lineWidth = 3;
+            if (!directedGraph) {
+                line(fromPosition, toPosition);
+                continue;
+            }
+            if (edge.to.edges.find(e => e.to == edge.from)) {
+                curvedArrow(fromPosition, toPosition);
+            } else {
+                arrow(fromPosition, toPosition);
+            }
         }
         for (const node of G.nodes.values()) {
             let position = positions.get(node)!;
@@ -108,5 +151,44 @@
             ctx.lineWidth = 3;
         }
     }
+
+    function length(point: Point): number {
+        return Math.sqrt(point.x*point.x + point.y * point.y)
+    }
+
+    function scale(point: Point, factor: number) {
+        return {
+            x: point.x * factor,
+            y: point.y * factor
+        }
+    }
+
+    function translate(point: Point, by: Point): Point {
+        return {
+            x: point.x + by.x,
+            y: point.y + by.y,
+        }
+    }
+
+    function point(x: number, y: number): Point {
+        return { x, y }
+    }
+
+    function delta(from: Point, to: Point): Point {
+        return {
+            x: to.x - from.x,
+            y: to.y - from.y
+        }
+    }
+    
+    function rotate(point: Point, angle: number): Point {
+        const sin = Math.sin(angle);
+        const cos = Math.cos(angle);
+        return {
+            x: point.x * cos - point.y * sin,
+            y: point.x * sin + point.y * cos
+        }
+    }
+
 
 </script>
