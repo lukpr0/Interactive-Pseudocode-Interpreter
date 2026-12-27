@@ -42,4 +42,6 @@ describe('Test Built-in function typechecks', () => {
     testArgtype('print', (a) => `print(${a})`, everything, []);
     testArgtype('keys', (a) => `keys(${a})`, ['Dict()'], notDict);
     testArgtype('values', (a) => `values(${a})`, ['Dict()'], notDict);
+    testArgtype('delete', (a) => `delete(${a}, 1)`, ['[1:1]'], notDict);
+    testArgtype('delete', (a) => `delete([1:1], ${a})`, everything, []);
 })
