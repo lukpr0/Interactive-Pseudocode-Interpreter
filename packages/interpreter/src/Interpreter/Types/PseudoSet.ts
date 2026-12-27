@@ -29,7 +29,7 @@ export default class PseudoSet {
 
     intersect(other: PseudoSet): PseudoSet {
         const intersection = new PseudoSet();
-        for (let [key, slot] of this.values.entries()) {
+        for (const [_, slot] of this.values.entries()) {
             if (other.contains(slot.value).value) {
                 intersection.insert(slot.value)
             }
@@ -39,10 +39,10 @@ export default class PseudoSet {
     
     union(other: PseudoSet): PseudoSet {
         const union = new PseudoSet();
-        for (let [key, slot] of this.values.entries()) {
+        for (const [_, slot] of this.values.entries()) {
             union.insert(slot.value)
         }
-        for (let [key, slot] of other.values.entries()) {
+        for (const [_, slot] of other.values.entries()) {
             union.insert(slot.value)
         }
         return union;
@@ -50,7 +50,7 @@ export default class PseudoSet {
     
     difference(other: PseudoSet): PseudoSet {
         const difference = new PseudoSet();
-        for (let [key, slot] of this.values.entries()) {
+        for (const [_, slot] of this.values.entries()) {
             if (!other.contains(slot.value).value) {
                 difference.insert(slot.value)
             }

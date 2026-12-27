@@ -15,6 +15,21 @@ enum Type {
     Nil
 }
 
+export const ALL_TYPES = [
+    Type.Integer,
+    Type.Float,
+    Type.Boolean,
+    Type.Array,
+    Type.Set,
+    Type.Dict,
+    Type.Tuple,
+    Type.Function, 
+    Type.Iterator,
+    Type.Object,
+    Type.String,
+    Type.Nil
+]
+
 export default Type;
 
 export function typeToString(type: Type): string {
@@ -157,7 +172,7 @@ export function asKey(value: Value, seen: Set<object> = new Set()): string {
                 type: Type.Object,
                 value: value.values.entries()
                     .toArray()
-                    .sort(([a, ar], [b, br]) => a.localeCompare(b))
+                    .sort(([a, _ar], [b, _br]) => a.localeCompare(b))
                     .map(([key, slot]) => `${key}:${asKey(slot.value, seen)}`)
             });
         case Type.Function:

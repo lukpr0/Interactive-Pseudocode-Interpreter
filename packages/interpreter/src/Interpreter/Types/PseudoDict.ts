@@ -46,6 +46,12 @@ export default class PseudoDict {
         this.values.set(key, new Slot(value));
     }
 
+    delete(index: Value) {
+        const key = index.asKey();
+        this.keys.delete(key);
+        this.values.delete(key);
+    }
+
     hasKey(index: string): boolean {
         return this.values.has(index);
     }

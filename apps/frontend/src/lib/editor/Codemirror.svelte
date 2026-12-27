@@ -11,7 +11,7 @@
     import { onMount } from "svelte";
     import { lintGutter, setDiagnostics } from "@codemirror/lint"
     import type ErrorInformation from "../shared/errorLocation";
-    import { shared } from "$lib/shared/state.svelte";
+    import { shared } from "#lib/shared/state.svelte.ts";
     import { parser } from "./pseudo";
     import { code_extensions, monokai_extensions, eclipse_extensions, pseudoHighlighting, none_extensions } from "./highlight";
     import { LanguageSupport, LRLanguage } from "@codemirror/language";

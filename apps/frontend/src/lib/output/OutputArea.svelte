@@ -14,7 +14,7 @@
 
 <script lang="ts">
 
-    import { shared } from "$lib/shared/state.svelte";
+    import { shared } from "#lib/shared/state.svelte.ts";
 
 </script>
 

@@ -1,5 +1,5 @@
-import { InternalError } from "../Errors/index.js";
 import type PrintObserver from "../PrintObserver.js";
+import { ALL_TYPES } from "../Type.js";
 import { PseudoNil } from "../Types/index.js";
 import type { Value } from "../Value.js";
 import BuiltInFunction from "./BuiltInFunction.js";
@@ -9,15 +9,12 @@ export default class PrintFunction extends BuiltInFunction {
     observers: PrintObserver[]
 
     constructor() {
-        super(1, 'print');
+        super('print', [ALL_TYPES]);
         this.observers = []
     }
 
-    eval(args: Value[]): Value {
-        const message = args[0]
-        if (!message) {
-            throw new InternalError("no message found")
-        } 
+    implementation(args: Value[]): Value {
+        const message = args[0] as Value;
         this.notify(message.toString());
         return new PseudoNil();
     }

@@ -378,6 +378,20 @@ arccos(x)
 arctan(x)
 ```
 
+### Random
+
+The `random` function returns a random number between in the interval [0,1) (0 inclusive and 1 exclusive) 
+
+```
+x := random()
+```
+
+`randomInt` returns a random integer within to given inclusive bounds.
+```
+x := randomInt(1, 6)
+```
+
+
 ## Array
 ### Array-constructor
 ```
@@ -414,6 +428,16 @@ join(array, separator)
 ```
 Returns a string of the arrays elements concatenated separated by the separator string.
 
+### reverse
+
+Takes either an array or a string and returns it in reversed order
+```
+x := reverse([1,2,3])
+//x = [3, 2, 1]
+y := reverse("abc")
+//y = "cba"
+```
+
 ## String
 ### codepoint
 ```
@@ -438,6 +462,12 @@ split(string, delimiter)
 ```
 Returns an array of substrings between occurences of the delimiter string.
 
+### parse
+Takes a string and tries to parse it as a number. Returns NaN if the string is not a valid number.
+```
+parse(string)
+```
+
 ## Dictionary
 
 ### Dict
@@ -458,11 +488,24 @@ values(d)
 ```
 Creates an array with the keys from a dictionary d.
 
+### delete
+```
+delete(d, element)
+```
+Deletes element from dictionary d.
+
 ## Print
 ```
 print(x)
 ```
 Outputs the given argument x
+
+## Set
+
+```
+take(X)
+```
+Removes one element from set X and returns it.
 
 # Constants
 
@@ -486,6 +529,7 @@ print(pi)
 // 3.2
 // 3.141592653589793
 ```
+
 
 # Graphs
 Graphs can be drawn in the panel right of the code editor.

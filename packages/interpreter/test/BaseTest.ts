@@ -93,16 +93,18 @@ export function testKeyInequality(values: Value[]) {
     });
 }
 
-export const sized = ['""', '[]', '{}', 'Dict()'];
+export const reverseable = ['""', '[]'];
+export const sized = [...reverseable, '{}', 'Dict()'];
 export const num = ['(1)', '(1.5)'];
 export const rest = ['nil', 'false', '{x:0}', '(1,2)'];
 
-export const indexable = ['[1]', 'Dict()', '"x"']
-export const notIndexable = [...num, ...rest, '{}']
+export const indexable = ['[1]', 'Dict()', '"x"'];
+export const notIndexable = [...num, ...rest, '{}'];
 
-export const iterable = ['[]', '{}', 'Dict()']
-export const notIterable = [...num, ...rest, '""']
+export const iterable = ['[]', '{}', 'Dict()'];
+export const notIterable = [...num, ...rest, '""'];
 
+export const notReversable = [...num, ...rest, "{}", "Dict()"];
 export const notSized = [...num, ...rest];
 export const notNum = [...sized, ...rest];
 export const notRest = [...sized, ...num];
