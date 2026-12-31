@@ -144,8 +144,11 @@
         const weighted = G.allEdges().some(edge => edge.distance != 1)
         const drawnEdges = new Set();
         for (const edge of G.allEdges()) {
-            let other = `${edge.to.label}-${edge.from.label}`
-            if (!directedGraph && drawnEdges.has(other)) {
+            let otherKey = `${edge.to.label}-${edge.from.label}`
+            // don't draw edge for undirected graph if 
+            // 1) reverse edge has been drawn already 
+            // 2) if edge has no color (to not draw as black if the other edge has a color)
+            if (!directedGraph && (drawnEdges.has(otherKey) || edge.color == undefined)) {
                 continue;
             }
             drawnEdges.add(`${edge.from.label}-${edge.to.label}`);
