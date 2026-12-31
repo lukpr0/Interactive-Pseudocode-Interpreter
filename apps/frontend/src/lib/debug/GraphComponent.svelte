@@ -12,8 +12,6 @@
 
     const [WIDTH, HEIGHT] = [1280, 1000];
 
-    type Point = { x: number, y: number };
-
     let canvas: HTMLCanvasElement;
     let ctx: CanvasRenderingContext2D;
     let solver: Solver | undefined;
@@ -57,7 +55,7 @@
         ctx.stroke();
     }
 
-    function line(from: Point, to: Point, labelText?: string) {
+    function line(from: Vector, to: Vector, labelText?: string) {
         ctx.lineWidth = 3;
         ctx.beginPath();
         ctx.moveTo(from.x, from.y);
@@ -66,69 +64,69 @@
         if (labelText) label(from, to, labelText);
     }
     
-    function curve(from: Point, to: Point) {
+    function curve(from: Vector, to: Vector) {
         ctx.lineWidth = 3;
         ctx.beginPath();
         ctx.moveTo(from.x, from.y);
-        const d = delta(from, to)
-        const firstThird = point((2*from.x + to.x)/3, (2*from.y + to.y)/3)
-        const secondThird = point((from.x + 2*to.x)/3, (from.y + 2*to.y)/3)
+        const d = to.diff(from);
+        const firstThird = new Vector((2*from.x + to.x)/3, (2*from.y + to.y)/3);
+        const secondThird = new Vector((from.x + 2*to.x)/3, (from.y + 2*to.y)/3);
         const factor = 0.08;
-        const offsetDir = {x: 1, y: -d.x/d.y};
+        const offsetDir = new Vector(1, -d.x/d.y);
         const sign = d.y > 0 ? 1 : - 1; //make curving direction equal for all curves
-        const offset = scale(offsetDir, sign*factor/length(offsetDir) * length({x: d.x, y: d.y}))
-        const cp1 = translate(offset, firstThird);
-        const cp2 = translate(offset, secondThird);
+        const offset = offsetDir.mult(sign * factor / offsetDir.abs() * d.abs())
+        const cp1 = offset.add(firstThird);
+        const cp2 = offset.add(secondThird);
         ctx.bezierCurveTo(cp1.x, cp1.y, cp2.x, cp2.y, to.x, to.y);
         ctx.stroke();
     }
 
     
-    function curvedArrow(from: Point, to: Point, labelText?: string) {
-        const d = delta(from, to);
-        const len = length(d);
-        const end = translate(to, scale(d, -30/len));
+    function curvedArrow(from: Vector, to: Vector, labelText?: string) {
+        const d = to.diff(from);
+        const len = d.abs();
+        const end = to.add(d.mult(-30/len));
         curve(from, end);
 
-        const mid = point((from.x + 2 * to.x) / 3, (from.y + 2 * to.y) / 3)
-        const offsetDir = point(1, -d.x / d.y);
+        const mid = new Vector((from.x + 2 * to.x) / 3, (from.y + 2 * to.y) / 3)
+        const offsetDir = new Vector(1, -d.x / d.y);
         const sign = d.y > 0 ? 1 : -1;
         const factor = 0.08
-        const offset = scale(offsetDir, sign * factor * length(d) / length(offsetDir))
-        const cp = translate(mid, offset)
-        const tipDir = delta(cp, to)
+        const offset = offsetDir.mult(sign * factor * d.abs() / offsetDir.abs());
+        const cp = mid.add(offset);
+        const tipDir = to.diff(cp);
         arrowTip(end, tipDir);
 
-        if (labelText) label(translate(from, offset), translate(to, offset), labelText);
+        if (labelText) label(from.add(offset), to.add(offset), labelText);
     }
     
-    function arrow(from: Point, to: Point, labelText?: string) {
-        const d = delta(from, to);
-        const len = length(d);
-        const end = translate(to, scale(d, -30 / len));
+    function arrow(from: Vector, to: Vector, labelText?: string) {
+        const d = to.diff(from)
+        const len = d.abs();
+        const end = to.add(d.mult(-30 / len));
         line(from, end);
-        arrowTip(end, d)
+        arrowTip(end, d);
         
         if (labelText) label(from, to, labelText);
     }
 
-    function arrowTip(end: Point, direction: Point) {
+    function arrowTip(end: Vector, direction: Vector) {
         const alpha = 5 / 6 * Math.PI
-        const tipLineLength = 30 / length(direction);
-        const tipEnd1 = translate(end, scale(rotate(direction, alpha), tipLineLength))
-        const tipEnd2 = translate(end, scale(rotate(direction, -alpha), tipLineLength))
+        const tipLineLength = 30 / direction.abs();
+        const tipEnd1 = end.add(rotate(direction, alpha).mult(tipLineLength));
+        const tipEnd2 = end.add(rotate(direction, -alpha).mult(tipLineLength));
         line(end, tipEnd1);
         line(end, tipEnd2);
     }
 
-    function label(from: Point, to: Point, label: string) {
-        const d = delta(from, to);
-        const mid = point((from.x + to.x) / 2, (from.y + to.y) / 2);
-        const offsetDir = point(1, -d.x / d.y);
+    function label(from: Vector, to: Vector, label: string) {
+        const d = to.diff(from);
+        const mid = new Vector((from.x + to.x) / 2, (from.y + to.y) / 2);
+        const offsetDir = new Vector(1, -d.x / d.y);
         const sign = d.y > 0 ? 1 : -1;
         const factor = 15;
-        const offset = scale(offsetDir, sign * factor / length(offsetDir));
-        const cp = translate(mid, offset)
+        const offset = offsetDir.mult(sign * factor / offsetDir.abs());
+        const cp = mid.add(offset);
         const text = ctx.measureText(label);
         ctx.lineWidth = 1;
         ctx.font = "25px sans-serif";
@@ -165,16 +163,16 @@
         }
     }
 
-    function drawNode(at: Point, label: string, color: string | undefined) {
+    function drawNode(position: Vector, label: string, color: string | undefined) {
         ctx.strokeStyle = color ?? "black";
         ctx.lineWidth = 3;
-        filledCircle(at.x, at.y, 30);
+        filledCircle(position.x, position.y, 30);
 
         ctx.fillStyle = color ?? "black";
         ctx.lineWidth = 1;
         ctx.font = "25px sans-serif";
         const text = ctx.measureText(label);
-        ctx.fillText(label, at.x - text.width/2, at.y + text.emHeightAscent/2);
+        ctx.fillText(label, position.x - text.width/2, position.y + text.emHeightAscent/2);
 
     }
 
@@ -193,42 +191,11 @@
         drawNodes(G, positions);
     }
 
-    function length(point: Point): number {
-        return Math.sqrt(point.x*point.x + point.y * point.y)
-    }
-
-    function scale(point: Point, factor: number) {
-        return {
-            x: point.x * factor,
-            y: point.y * factor
-        }
-    }
-
-    function translate(point: Point, by: Point): Point {
-        return {
-            x: point.x + by.x,
-            y: point.y + by.y,
-        }
-    }
-
-    function point(x: number, y: number): Point {
-        return { x, y }
-    }
-
-    function delta(from: Point, to: Point): Point {
-        return {
-            x: to.x - from.x,
-            y: to.y - from.y
-        }
-    }
-    
-    function rotate(point: Point, angle: number): Point {
+    function rotate(vector: Vector, angle: number): Vector {
         const sin = Math.sin(angle);
         const cos = Math.cos(angle);
-        return {
-            x: point.x * cos - point.y * sin,
-            y: point.x * sin + point.y * cos
-        }
+        return new Vector(vector.x * cos - vector.y * sin, vector.x * sin + vector.y * cos);
+
     }
 
 
