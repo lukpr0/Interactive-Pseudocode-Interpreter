@@ -85,27 +85,27 @@
 
     
     function curvedArrow(from: Point, to: Point, labelText?: string) {
-        let d = delta(from, to);
-        let len = length(d);
-        let end = translate(to, scale(d, -30/len));
+        const d = delta(from, to);
+        const len = length(d);
+        const end = translate(to, scale(d, -30/len));
         curve(from, end);
 
-        let mid = point((from.x + 2*to.x)/3, (from.y + 2*to.y)/3)
-        let offsetDir = point(1, -d.x/d.y);
-        let sign = d.y > 0 ? 1 : -1;
-        let factor = 0.08
-        let offset = scale(offsetDir, sign * factor * length(d) / length(offsetDir))
-        let cp = translate(mid, offset)
-        let tipDir = delta(cp, to)
+        const mid = point((from.x + 2 * to.x) / 3, (from.y + 2 * to.y) / 3)
+        const offsetDir = point(1, -d.x / d.y);
+        const sign = d.y > 0 ? 1 : -1;
+        const factor = 0.08
+        const offset = scale(offsetDir, sign * factor * length(d) / length(offsetDir))
+        const cp = translate(mid, offset)
+        const tipDir = delta(cp, to)
         arrowTip(end, tipDir);
 
         if (labelText) label(translate(from, offset), translate(to, offset), labelText);
     }
     
     function arrow(from: Point, to: Point, labelText?: string) {
-        let d = delta(from, to);
-        let len = length(d);
-        let end = translate(to, scale(d, -30/len));
+        const d = delta(from, to);
+        const len = length(d);
+        const end = translate(to, scale(d, -30 / len));
         line(from, end);
         arrowTip(end, d)
         
@@ -113,26 +113,26 @@
     }
 
     function arrowTip(end: Point, direction: Point) {
-        let alpha = 5 / 6 * Math.PI
-        let tipLineLength = 30 / length(direction);
-        let tipEnd1 = translate(end, scale(rotate(direction, alpha), tipLineLength))
-        let tipEnd2 = translate(end, scale(rotate(direction, -alpha), tipLineLength))
+        const alpha = 5 / 6 * Math.PI
+        const tipLineLength = 30 / length(direction);
+        const tipEnd1 = translate(end, scale(rotate(direction, alpha), tipLineLength))
+        const tipEnd2 = translate(end, scale(rotate(direction, -alpha), tipLineLength))
         line(end, tipEnd1);
         line(end, tipEnd2);
     }
 
     function label(from: Point, to: Point, label: string) {
-        let d = delta(from, to);
-        let mid = point((from.x + to.x)/2, (from.y + to.y)/2);
-        let offsetDir = point(1, -d.x/d.y);
-        let sign = d.y > 0 ? 1 : -1;
-        let factor = 15;
-        let offset = scale(offsetDir, sign * factor / length(offsetDir));
-        let cp = translate(mid, offset)
-        let text = ctx.measureText(label);
+        const d = delta(from, to);
+        const mid = point((from.x + to.x) / 2, (from.y + to.y) / 2);
+        const offsetDir = point(1, -d.x / d.y);
+        const sign = d.y > 0 ? 1 : -1;
+        const factor = 15;
+        const offset = scale(offsetDir, sign * factor / length(offsetDir));
+        const cp = translate(mid, offset)
+        const text = ctx.measureText(label);
         ctx.lineWidth = 1;
         ctx.font = "25px sans-serif";
-        ctx.fillText(label, cp.x - text.width/2, cp.y + text.emHeightAscent/2);
+        ctx.fillText(label, cp.x - text.width / 2, cp.y + text.emHeightAscent / 2);
     }
 
     function drawGraph(G: Graph, positions: Map<Node, Vector>) {
@@ -148,8 +148,8 @@
                 continue;
             }
             drawnEdges.add(`${edge.from.label}-${edge.to.label}`);
-            let fromPosition = positions.get(edge.from)!;
-            let toPosition = positions.get(edge.to)!;
+            const fromPosition = positions.get(edge.from)!;
+            const toPosition = positions.get(edge.to)!;
             const edgeColor = edge.color ?? "black"
             ctx.fillStyle = edgeColor
             ctx.strokeStyle = edgeColor;
@@ -163,16 +163,16 @@
             }
         }
         for (const node of G.nodes.values()) {
-            let position = positions.get(node)!;
-            let x = position.x;
-            let y = position.y;
+            const position = positions.get(node)!;
+            const x = position.x;
+            const y = position.y;
             ctx.strokeStyle = node.color ?? "black";
             ctx.lineWidth = 3;
             filledCircle(x, y, 30);
             ctx.fillStyle = node.color ?? "black";
             ctx.lineWidth = 1;
             ctx.font = "25px sans-serif";
-            let text = ctx.measureText(node.label);
+            const text = ctx.measureText(node.label);
             ctx.fillText(node.label, position.x - text.width/2, position.y + text.emHeightAscent/2);
         }
     }
