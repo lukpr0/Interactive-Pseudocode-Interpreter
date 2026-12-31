@@ -58,6 +58,7 @@
     }
 
     function line(from: Point, to: Point) {
+        ctx.lineWidth = 3;
         ctx.beginPath();
         ctx.moveTo(from.x, from.y);
         ctx.lineTo(to.x, to.y);
@@ -65,6 +66,7 @@
     }
     
     function curve(from: Point, to: Point) {
+        ctx.lineWidth = 3;
         ctx.beginPath();
         ctx.moveTo(from.x, from.y);
         const d = delta(from, to)
@@ -125,9 +127,8 @@
         let offset = scale(offsetDir, sign * factor / length(offsetDir));
         let cp = translate(mid, offset)
         let text = ctx.measureText(label);
-            ctx.fillStyle = "black";
-            ctx.lineWidth = 1;
-            ctx.font = "25px sans-serif";
+        ctx.lineWidth = 1;
+        ctx.font = "25px sans-serif";
         ctx.fillText(label, cp.x - text.width/2, cp.y + text.emHeightAscent/2);
     }
 
@@ -136,6 +137,7 @@
         ctx.fillStyle = "white";
         ctx.fillRect(0, 0, WIDTH, HEIGHT);
         const directedGraph = G.allEdges().map(edge => edge.to.edges.find(other => other.to == edge.from && edge.distance == other.distance)).some(x => !x);
+        const weighted = G.allEdges().some(edge => edge.distance != 1)
         const drawnEdges = new Set();
         for (const edge of G.allEdges()) {
             let other = `${edge.to.label}-${edge.from.label}`
@@ -145,9 +147,12 @@
             drawnEdges.add(`${edge.from.label}-${edge.to.label}`);
             let fromPosition = positions.get(edge.from)!;
             let toPosition = positions.get(edge.to)!;
-            ctx.strokeStyle = edge.color ?? "black";
-            label(fromPosition, toPosition, `${edge.distance}`);
-            ctx.lineWidth = 3;
+            const edgeColor = edge.color ?? "black"
+            ctx.fillStyle = edgeColor
+            ctx.strokeStyle = edgeColor;
+            if (weighted) {
+                label(fromPosition, toPosition, `${edge.distance}`);
+            }
             if (!directedGraph) {
                 line(fromPosition, toPosition);
                 continue;
