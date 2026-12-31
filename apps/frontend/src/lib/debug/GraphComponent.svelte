@@ -4,7 +4,7 @@
 
 <script lang="ts">
     import { onMount } from "svelte";
-    import { Graph, SimulatedAnnealingSolver, Vector, Node } from "@interactive-pseudo/graph";
+    import { Graph, SimulatedAnnealingSolver, Vector, Node, Edge } from "@interactive-pseudo/graph";
     import { shared } from "#lib/shared/state.svelte.ts";
     import type { Solver } from "@interactive-pseudo/graph/dist/Solver";
 
@@ -135,10 +135,13 @@
         ctx.fillText(label, cp.x - text.width / 2, cp.y + text.emHeightAscent / 2);
     }
 
-    function drawGraph(G: Graph, positions: Map<Node, Vector>) {
-        ctx.lineWidth = 3;
-        ctx.fillStyle = "white";
-        ctx.fillRect(0, 0, WIDTH, HEIGHT);
+    function setEdgeColor(edge: Edge) {
+        const edgeColor = edge.color ?? "black"
+        ctx.fillStyle = edgeColor
+        ctx.strokeStyle = edgeColor;
+    }
+
+    function drawEdges(G: Graph, positions: Map<Node, Vector>) {
         const directedGraph = G.allEdges().map(edge => edge.to.edges.find(other => other.to == edge.from && edge.distance == other.distance)).some(x => !x);
         const weighted = G.allEdges().some(edge => edge.distance != 1)
         const drawnEdges = new Set();
@@ -150,9 +153,7 @@
             drawnEdges.add(`${edge.from.label}-${edge.to.label}`);
             const fromPosition = positions.get(edge.from)!;
             const toPosition = positions.get(edge.to)!;
-            const edgeColor = edge.color ?? "black"
-            ctx.fillStyle = edgeColor
-            ctx.strokeStyle = edgeColor;
+            setEdgeColor(edge);
             const label = weighted ? `${edge.distance}` : undefined;
             if (!directedGraph) {
                 line(fromPosition, toPosition, label);
@@ -162,19 +163,34 @@
                 arrow(fromPosition, toPosition, label);
             }
         }
+    }
+
+    function drawNode(at: Point, label: string, color: string | undefined) {
+        ctx.strokeStyle = color ?? "black";
+        ctx.lineWidth = 3;
+        filledCircle(at.x, at.y, 30);
+
+        ctx.fillStyle = color ?? "black";
+        ctx.lineWidth = 1;
+        ctx.font = "25px sans-serif";
+        const text = ctx.measureText(label);
+        ctx.fillText(label, at.x - text.width/2, at.y + text.emHeightAscent/2);
+
+    }
+
+    function drawNodes(G: Graph, positions: Map<Node, Vector>) {
         for (const node of G.nodes.values()) {
             const position = positions.get(node)!;
-            const x = position.x;
-            const y = position.y;
-            ctx.strokeStyle = node.color ?? "black";
-            ctx.lineWidth = 3;
-            filledCircle(x, y, 30);
-            ctx.fillStyle = node.color ?? "black";
-            ctx.lineWidth = 1;
-            ctx.font = "25px sans-serif";
-            const text = ctx.measureText(node.label);
-            ctx.fillText(node.label, position.x - text.width/2, position.y + text.emHeightAscent/2);
+            drawNode(position, node.label, node.color);
         }
+    }
+
+    function drawGraph(G: Graph, positions: Map<Node, Vector>) {
+        ctx.lineWidth = 3;
+        ctx.fillStyle = "white";
+        ctx.fillRect(0, 0, WIDTH, HEIGHT);
+        drawEdges(G, positions);
+        drawNodes(G, positions);
     }
 
     function length(point: Point): number {
