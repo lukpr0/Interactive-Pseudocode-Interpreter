@@ -135,8 +135,14 @@
         ctx.lineWidth = 3;
         ctx.fillStyle = "white";
         ctx.fillRect(0, 0, WIDTH, HEIGHT);
-        const directedGraph = G.allEdges().map(edge => edge.to.edges.find(other => other.to == edge.from)).some(x => !x);
+        const directedGraph = G.allEdges().map(edge => edge.to.edges.find(other => other.to == edge.from && edge.distance == other.distance)).some(x => !x);
+        const drawnEdges = new Set();
         for (const edge of G.allEdges()) {
+            let other = `${edge.to.label}-${edge.from.label}`
+            if (!directedGraph && drawnEdges.has(other)) {
+                continue;
+            }
+            drawnEdges.add(`${edge.from.label}-${edge.to.label}`);
             let fromPosition = positions.get(edge.from)!;
             let toPosition = positions.get(edge.to)!;
             ctx.strokeStyle = edge.color ?? "black";
