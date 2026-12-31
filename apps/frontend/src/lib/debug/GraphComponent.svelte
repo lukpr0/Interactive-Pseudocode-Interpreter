@@ -57,12 +57,13 @@
         ctx.stroke();
     }
 
-    function line(from: Point, to: Point) {
+    function line(from: Point, to: Point, labelText?: string) {
         ctx.lineWidth = 3;
         ctx.beginPath();
         ctx.moveTo(from.x, from.y);
         ctx.lineTo(to.x, to.y);
         ctx.stroke();
+        if (labelText) label(from, to, labelText);
     }
     
     function curve(from: Point, to: Point) {
@@ -83,7 +84,7 @@
     }
 
     
-    function curvedArrow(from: Point, to: Point) {
+    function curvedArrow(from: Point, to: Point, labelText?: string) {
         let d = delta(from, to);
         let len = length(d);
         let end = translate(to, scale(d, -30/len));
@@ -95,18 +96,20 @@
         let factor = 0.08
         let offset = scale(offsetDir, sign * factor * length(d) / length(offsetDir))
         let cp = translate(mid, offset)
-
         let tipDir = delta(cp, to)
-
         arrowTip(end, tipDir);
+
+        if (labelText) label(translate(from, offset), translate(to, offset), labelText);
     }
     
-    function arrow(from: Point, to: Point) {
+    function arrow(from: Point, to: Point, labelText?: string) {
         let d = delta(from, to);
         let len = length(d);
         let end = translate(to, scale(d, -30/len));
         line(from, end);
         arrowTip(end, d)
+        
+        if (labelText) label(from, to, labelText);
     }
 
     function arrowTip(end: Point, direction: Point) {
@@ -150,17 +153,13 @@
             const edgeColor = edge.color ?? "black"
             ctx.fillStyle = edgeColor
             ctx.strokeStyle = edgeColor;
-            if (weighted) {
-                label(fromPosition, toPosition, `${edge.distance}`);
-            }
+            const label = weighted ? `${edge.distance}` : undefined;
             if (!directedGraph) {
-                line(fromPosition, toPosition);
-                continue;
-            }
-            if (edge.to.edges.find(e => e.to == edge.from)) {
-                curvedArrow(fromPosition, toPosition);
+                line(fromPosition, toPosition, label);
+            } else if (edge.to.edges.find(e => e.to == edge.from)) {
+                curvedArrow(fromPosition, toPosition, label);
             } else {
-                arrow(fromPosition, toPosition);
+                arrow(fromPosition, toPosition, label);
             }
         }
         for (const node of G.nodes.values()) {
@@ -168,13 +167,13 @@
             let x = position.x;
             let y = position.y;
             ctx.strokeStyle = node.color ?? "black";
+            ctx.lineWidth = 3;
             filledCircle(x, y, 30);
             ctx.fillStyle = node.color ?? "black";
             ctx.lineWidth = 1;
             ctx.font = "25px sans-serif";
             let text = ctx.measureText(node.label);
             ctx.fillText(node.label, position.x - text.width/2, position.y + text.emHeightAscent/2);
-            ctx.lineWidth = 3;
         }
     }
 
