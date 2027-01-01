@@ -28,11 +28,11 @@
 <script lang="ts">
     import VariableTable from "./VariableTable.svelte";
 
-    import { shared } from "$lib/shared/state.svelte";
-    import { parserChain } from "$lib/shared/ParserChain";
+    import { shared } from "#lib/shared/state.svelte.ts";
+    import { parserChain } from "#lib/shared/ParserChain.ts";
     import { ASTPrinter } from "@interactive-pseudo/interpreter";
-    import { InterpreterState } from "$lib/shared/interpreterState";
-    import TabGroup from "$lib/shared/TabGroup.svelte";
+    import { InterpreterState } from "#lib/shared/interpreterState.ts";
+    import TabGroup from "#lib/shared/TabGroup.svelte";
     import GraphComponent from "./GraphComponent.svelte";
     import { Graph } from "@interactive-pseudo/graph";
 

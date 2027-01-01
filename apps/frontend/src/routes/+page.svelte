@@ -9,17 +9,17 @@
 
     //import workerscript with Vite Query Suffixes
     //https://v3.vitejs.dev/guide/features.html#web-workers
-    import Worker from '$lib/background/interpreterWorker?worker&inline'
+    import Worker from '#lib/background/interpreterWorker?worker&inline'
     import { page } from "$app/state";
-    import { Codeli } from "$lib/assets/codeli";
-    import EditorArea from "$lib/editor/EditorArea.svelte";
-    import DebugArea from "$lib/debug/DebugArea.svelte";
-    import OutputArea from "$lib/output/OutputArea.svelte";
-    import SettingsArea from "$lib/settings/SettingsArea.svelte";
+    import { Codeli } from "#lib/assets/codeli.ts";
+    import EditorArea from "#lib/editor/EditorArea.svelte";
+    import DebugArea from "#lib/debug/DebugArea.svelte";
+    import OutputArea from "#lib/output/OutputArea.svelte";
+    import SettingsArea from "#lib/settings/SettingsArea.svelte";
 
-    import { shared } from "$lib/shared/state.svelte";
-    import type { WorkerMessage } from '$lib/background/messages';
-    import { InterpreterState } from '$lib/shared/interpreterState';
+    import { shared } from "#lib/shared/state.svelte.ts";
+    import type { WorkerMessage } from '#lib/background/messages.ts';
+    import { InterpreterState } from '#lib/shared/interpreterState.ts';
     import { Graph } from '@interactive-pseudo/graph';
     import { GraphConfig } from '@interactive-pseudo/graph/src/GraphConfig';
 

@@ -16,7 +16,7 @@ import type NodeLocation from "../AST/NodeLocations.js";
 import ArrayIterator from "./ArrayIterator.js";
 import SetIterator from "./SetIterator.js";
 import DictIterator from "./DictIterator.js";
-import { StandardConstants, StandardFunctions } from "./StandardLibrary/stdlib.js";
+import { StandardConstants } from "./StandardLibrary/stdlib.js";
 import type UniformFunctionCallTree from "../AST/UniformFunctionCallTree.js";
 
 export default class InterpretingVisitor implements Visitor<Generator<void>> {
@@ -623,13 +623,13 @@ export default class InterpretingVisitor implements Visitor<Generator<void>> {
         yield* expr.value.accept(this);
     }
 
-    *visitLexpr(expr: LexprTree): Generator<void> {
+    visitLexpr(_: LexprTree): Generator<void> {
         throw new Error("not implemented");
     }
 
     *visitLexprPart(expr: LexprPartTree): Generator<void> {
         const name = expr.name.text
-        let slot = this.symbolTables[this.symbolTables.length-1]!.getVariable(name);
+        const slot = this.symbolTables[this.symbolTables.length-1]!.getVariable(name);
         if (slot === undefined) {
             throw new VariableError(expr.name, expr.location);
         }
@@ -690,11 +690,11 @@ export default class InterpretingVisitor implements Visitor<Generator<void>> {
         this.continuing = true;
     }
 
-    *visitIndex(expr: IndexAccessorTree): Generator<void> {}
+    *visitIndex(_: IndexAccessorTree): Generator<void> {}
 
-    *visitDotName(expr: DotAccessorTree): Generator<void> {}
+    *visitDotName(_: DotAccessorTree): Generator<void> {}
 
-    *visitKeyValue(expr: KeyValueTree): Generator<void> {}
+    *visitKeyValue(_: KeyValueTree): Generator<void> {}
 
     *visitObject(expr: ObjectTree): Generator<void> {
         const object = new PseudoObject();
@@ -960,8 +960,8 @@ export default class InterpretingVisitor implements Visitor<Generator<void>> {
     }
 
     private *handleBuiltInFunction(func: BuiltInFunction, args: ExprTree[], location: NodeLocation): Generator<void> {
-        if (args.length != func.argsCount) {
-            const message = `wrong number of parameters, ${func.name} expects ${func.argsCount} paramters, got ${args.length}`;
+        if (args.length != func.getArgCount()) {
+            const message = `wrong number of parameters, ${func.name} expects ${func.getArgCount()} paramters, got ${args.length}`;
             throw new PseudoTypeError(message, location)
         }
         const argValues = [];

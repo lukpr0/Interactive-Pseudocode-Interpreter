@@ -1,4 +1,4 @@
-import type ErrorInformation from "$lib/shared/errorLocation"
+import type ErrorInformation from "#lib/shared/errorLocation.ts"
 import type { GraphConfig } from "@interactive-pseudo/graph"
 
 

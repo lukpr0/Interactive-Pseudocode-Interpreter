@@ -1,24 +1,21 @@
-import { BuiltInTypeError } from "../Errors/index.js";
 import Type from "../Type.js";
-import { PseudoArray, PseudoInteger, PseudoString as PseudoString } from "../Types/index.js";
+import { PseudoArray, PseudoFloat, PseudoInteger, PseudoString as PseudoString } from "../Types/index.js";
 import type { Value } from "../Value.js";
 import BuiltInFunction from "./BuiltInFunction.js";
 
 export class CodepointFunction extends BuiltInFunction {
 
     constructor() {
-        super(1, 'codepoint')
+        super('codepoint', [[Type.String]])
     }
 
-    eval(args: Value[]): Value {
-        if (args[0]?.type != Type.String) {
-            throw new BuiltInTypeError([Type.String], args[0]!.type)
-        }
-        const value = args[0].value.codePointAt(0)
+    implementation(args: Value[]): Value {
+        const arg = args[0] as PseudoString;
+        const value = arg.value.codePointAt(0);
         if (!value) {
-            throw new Error("No codepoint for value")
+            throw new Error("No codepoint for value");
         }
-        return new PseudoInteger(BigInt(value))
+        return new PseudoInteger(BigInt(value));
     }
 
 }
@@ -26,15 +23,12 @@ export class CodepointFunction extends BuiltInFunction {
 export class CharFunction extends BuiltInFunction {
 
     constructor() {
-        super(1, 'char')
+        super('char', [[Type.Integer]])
     }
 
-    eval(args: Value[]): Value {
-        if (args[0]?.type != Type.Integer) {
-            throw new BuiltInTypeError([Type.Integer], args[0]!.type)
-        }
-
-        const value = String.fromCodePoint(Number(args[0].value))
+    implementation(args: Value[]): Value {
+        const arg = args[0] as PseudoInteger;
+        const value = String.fromCodePoint(Number(arg.value))
         return new PseudoString(value) 
     }
 
@@ -43,24 +37,15 @@ export class CharFunction extends BuiltInFunction {
 export class SubstringFunction extends BuiltInFunction {
 
     constructor() {
-        super(3, 'substring');
+        super('substring', [[Type.String], [Type.Integer], [Type.Integer]]);
     }
 
-    eval(args: Value[]): Value {
-        if (args[0]?.type != Type.String) {
-            throw new BuiltInTypeError([Type.String], args[0]!.type)
-        }
-        if (args[1]?.type != Type.Integer) {
-            throw new BuiltInTypeError([Type.Integer], args[1]!.type)
-        }
-        if (args[2]?.type != Type.Integer) {
-            throw new BuiltInTypeError([Type.Integer], args[2]!.type)
-        }
-        const start = Number(args[1].value);
-        const end = Number(args[2].value);
+    implementation(args: Value[]): Value {
+        const string = args[0] as PseudoString;
+        const start = args[1] as PseudoInteger;
+        const end = args[2] as PseudoInteger;
 
-        const result = args[0].value.substring(start, end);
-
+        const result = string.value.substring(Number(start.value), Number(end.value));
         return new PseudoString(result);
     }
 
@@ -69,18 +54,14 @@ export class SubstringFunction extends BuiltInFunction {
 export class SplitFunction extends BuiltInFunction {
 
     constructor() {
-        super(2, 'split');
+        super('split', [[Type.String], [Type.String]]);
     }
 
-    eval(args: Value[]): Value {
-        if (args[0]?.type != Type.String) {
-            throw new BuiltInTypeError([Type.String], args[0]!.type)
-        }
-        if (args[1]?.type != Type.String) {
-            throw new BuiltInTypeError([Type.String], args[1]!.type)
-        }
-        const splitBy = args[1].value;
-        const splits = args[0].value.split(splitBy);
+    implementation(args: Value[]): Value {
+        const arg = args[0] as PseudoString;
+        const splitBy = args[1] as PseudoString;
+
+        const splits = arg.value.split(splitBy.value);
 
         const result =  new PseudoArray();
         for (const split of splits) {
@@ -88,6 +69,23 @@ export class SplitFunction extends BuiltInFunction {
         }
 
         return result;
+    }
+
+}
+
+export class ParseFunction extends BuiltInFunction {
+    constructor() {
+        super('parse', [[Type.String]]);
+    }
+
+    implementation(args: Value[]): Value {
+        const string = args[0] as PseudoString; 
+        const number = Number.parseFloat(string.value);
+        if (Number.isInteger(number)) {
+            return new PseudoInteger(BigInt(number));
+        } else {
+            return new PseudoFloat(number);
+        }
     }
 
 }

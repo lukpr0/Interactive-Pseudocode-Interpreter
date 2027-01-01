@@ -119,7 +119,7 @@ export default class ASTPrinter implements Visitor<string> {
     visitIterator(expr: IteratorTree): string {
         const id = expr.id;
         const iterated = expr.iterator.accept(this);
-        const lexpr = expr.id.accept(this)
+        const lexpr = id.accept(this)
         return `(iter ${lexpr} ${iterated})`
     }
 
@@ -177,7 +177,7 @@ export default class ASTPrinter implements Visitor<string> {
         return `(object ${exprs})`;
     }
 
-    visitBreak(expr: BreakTree): string {
+    visitBreak(_: BreakTree): string {
         return `break`;
     }
 
@@ -189,7 +189,7 @@ export default class ASTPrinter implements Visitor<string> {
         }
     }
 
-    visitContinue(expr: ContinueTree): string {
+    visitContinue(_: ContinueTree): string {
         return `(continue)`
     }
 

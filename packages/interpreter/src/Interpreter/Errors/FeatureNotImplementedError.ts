@@ -1,4 +1,3 @@
-import type { Token } from "antlr4";
 import { PseudoRuntimeError } from "./PseudoRuntimeError.js";
 import type NodeLocation from "../../AST/NodeLocations.js";
 /**

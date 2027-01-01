@@ -1,20 +1,24 @@
 import Slot from "../Slot";
 import { PseudoFloat, PseudoFunction } from "../Types";
-import { ArrayConstructor, ConcatFunction, DequeueFunction, JoinFunction, LengthFunction, PopFunction, PushFunction } from "./ArrayFunctions";
-import { DictConstructor, DictKeys, DictValues } from "./DictFunctions";
-import { ArcCosFunction, ArcSinFunction, ArcTanFunction, CeilFunction, CosFunction, FloorFunction, MaxFunction, MinFunction, PowFunction, SinFunction, SquarerootFunction, TanFunction } from "./MathFunctions";
+import { ArrayConstructor, ConcatFunction, DequeueFunction, JoinFunction, LengthFunction, PopFunction, PushFunction, ReverseFunction } from "./ArrayFunctions";
+import { DeleteFunction, DictConstructor, DictKeys, DictValues } from "./DictFunctions";
+import { ArcCosFunction, ArcSinFunction, ArcTanFunction, CeilFunction, CosFunction, FloorFunction, MaxFunction, MinFunction, PowFunction, RandomFunction, RandomIntFunction, SinFunction, SquarerootFunction, TanFunction } from "./MathFunctions";
 import PrintFunction from "./PrintFunction";
-import { CharFunction, CodepointFunction, SplitFunction, SubstringFunction } from "./StringFunctions";
+import { TakeFunction } from "./SetFunctions";
+import { CharFunction, CodepointFunction, ParseFunction, SplitFunction, SubstringFunction } from "./StringFunctions";
 
 export const StandardFunctions = [
     new PrintFunction(),
-    new LengthFunction(),
     new ArrayConstructor(),
+    new LengthFunction(),
     new PushFunction(),
     new PopFunction(),
     new DequeueFunction(),
     new ConcatFunction(),
     new JoinFunction(),
+    new ReverseFunction(),
+
+    new TakeFunction(),
 
     new FloorFunction(),
     new CeilFunction(),
@@ -28,15 +32,19 @@ export const StandardFunctions = [
     new ArcSinFunction(),
     new ArcCosFunction(),
     new ArcTanFunction(),
+    new RandomFunction(),
+    new RandomIntFunction(),
 
     new CodepointFunction(),
     new CharFunction(),
     new SubstringFunction(),
     new SplitFunction(),
+    new ParseFunction(),
 
     new DictConstructor(),
     new DictKeys(),
     new DictValues(),
+    new DeleteFunction(),
 ].map(f => { return { name: f.name, value: new Slot(new PseudoFunction(f)) }; });
 
 export const StandardConstants = [
