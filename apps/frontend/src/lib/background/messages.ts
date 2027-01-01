@@ -35,6 +35,13 @@ type ResultMessage = {
     message: string[][][]
 }
 
+type MarkupMessage = {
+    type: "markup",
+    latex: { code: string, headers: string },
+    typst: { code: string, headers: string },
+    ast: string
+}
+
 type CodeMessage = {
     type: "code",
     message: string
@@ -53,5 +60,5 @@ type GraphMessage = {
     message: GraphConfig
 }
 
-export type WorkerMessage = LogMessage | ErrorMessage | ResultMessage | GraphMessage;
+export type WorkerMessage = LogMessage | ErrorMessage | ResultMessage | GraphMessage | MarkupMessage;
 export type FrontendMessage =  CodeMessage | NextMessage | RunMessage;

@@ -2,6 +2,8 @@ import type { Graph } from "@interactive-pseudo/graph";
 import type ErrorInformation from "./errorLocation";
 import { InterpreterState } from "./interpreterState";
 
+type Markup = { code: string, headers: string }
+
 export const shared: {
     code: string,
     vimMode: boolean,
@@ -13,7 +15,7 @@ export const shared: {
     errorLocations: ErrorInformation[],
     variables: string[][][],
     headers: boolean,
-    markup: string,
+    markup: {typst: Markup, latex: Markup, ast: string},
     logs: string[],
     darkMode: boolean,
     stepDuration: number,
@@ -32,7 +34,7 @@ export const shared: {
     errorLocations: [],
     variables: [],
     headers: true,
-    markup: "",
+    markup: {typst: { code: "", headers: ""}, latex: { code: "", headers: ""}, ast: ""},
     logs: [],
     darkMode: false,
     stepDuration: 0,

@@ -1,4 +1,4 @@
-import { AstBuilderVisitor, FunctionTree, InterpretingVisitor, Slot, SymbolTable, Type, type Tree } from "@interactive-pseudo/interpreter";
+import { AstBuilderVisitor, ASTPrinter, InterpretingVisitor, Slot, SymbolTable, Type, type Tree } from "@interactive-pseudo/interpreter";
 import { PseudoRuntimeError } from "@interactive-pseudo/interpreter";
 import { PseudoLexer, PseudoParser } from "@interactive-pseudo/parser";
 import { CharStream, CommonTokenStream } from "antlr4";
@@ -7,6 +7,8 @@ import { PseudoSyntaxError } from "./pseudoSyntaxError";
 import { PseudoLexerErrorListener, PseudoParserErrorListener } from "./ErrorHandler";
 import { type FrontendMessage } from "./messages"
 import { getGraphConfig } from "./GraphConverter";
+import { TypstVisitor } from "./typstVisitor";
+import { LatexVisitor } from "./latexVisitor";
 
 let iterator: Generator;
 let interpreter: InterpretingVisitor;
@@ -29,8 +31,24 @@ function receiveCode(code: string) {
     const parser = setupParser(code);
     const ast = parse(parser);
     if (ast == null) return;
-    interpreter = setupInterpreter(parser);
-    iterator = ast.accept(interpreter)
+    interpreter = setupInterpreter();
+    iterator = ast.accept(interpreter);
+    generateMarkup(ast);
+}
+
+function generateMarkup(ast: Tree) {
+    const typstVisitor = new TypstVisitor('  ');
+    const latexVisitor = new LatexVisitor();
+    const printer = new ASTPrinter();
+    const typst = ast.accept(typstVisitor);
+    const latex = ast.accept(latexVisitor);
+    const debugAst = ast.accept(printer);
+    self.postMessage({
+        type: "markup",
+        latex: {code: latex, headers: latexVisitor.getHeaders()},
+        typst: {code: typst, headers: typstVisitor.getHeaders()},
+        ast: debugAst
+    });
 }
 
 function setupParser(code: string): PseudoParser {
@@ -45,7 +63,7 @@ function setupParser(code: string): PseudoParser {
     return parser;
 }
 
-function setupInterpreter(parser: PseudoParser): InterpretingVisitor {
+function setupInterpreter(): InterpretingVisitor {
     const observer = {
         update(message: string) {
             self.postMessage({type: 'log', message: message})

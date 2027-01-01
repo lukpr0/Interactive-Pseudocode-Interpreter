@@ -7,8 +7,8 @@ export class TypstVisitor extends MarkupGenerationVisitor {
     tabs: number
     tab: string
 
-    constructor(tab: string, headers: boolean) {
-        super(headers)
+    constructor(tab: string) {
+        super()
         this.tabs = 0
         this.tab = tab
     }
@@ -19,11 +19,6 @@ export class TypstVisitor extends MarkupGenerationVisitor {
 
     visitProgram(program: ProgramTree): string {
         let result = ''
-        if (this.headers) {
-            result += `#import "@preview/algorithmic:1.0.7"\n`
-            result += `#import algorithmic: style-algorithm, algorithm-figure\n`
-            result += `#show: style-algorithm\n`
-        }
         result += `#algorithm-figure(`
         this.tabs++;
         result += this.newlineTabs() + '"Algorithm Name",'
@@ -281,4 +276,13 @@ export class TypstVisitor extends MarkupGenerationVisitor {
         return `${object}.${functionCall}`;
     }
 
+    
+
+    getHeaders() {
+        let result = 
+            `#import "@preview/algorithmic:1.0.7"\n` + 
+            `#import algorithmic: style-algorithm, algorithm-figure\n` +
+            `#show: style-algorithm\n`;
+        return result;
+    }
 }

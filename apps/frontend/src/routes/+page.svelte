@@ -47,6 +47,9 @@
             case 'graph':
                 handleGraphMessage(result.message);
                 break;
+            case 'markup':
+                shared.markup = result;
+                break
         }
     }
 
@@ -73,6 +76,10 @@
         Object.setPrototypeOf(graph, GraphConfig.prototype);
         const hasUpdates = shared.graph.update(graph);
         shared.updateGraph(hasUpdates);
+    }
+
+    function handleMarkupMessage() {
+
     }
 
     function resetInterpreter() {

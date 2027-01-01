@@ -4,16 +4,12 @@ import { MarkupGenerationVisitor } from "./markupGenerationVisitor.js";
 
 export class LatexVisitor extends MarkupGenerationVisitor {
 
-    constructor(headers: boolean) {
-        super(headers)
+    constructor() {
+        super()
     }
 
     visitProgram(program: ProgramTree): string {
         let result = ''
-        if (this.headers) {
-            result += `\\usepackage{algorithm}\n`
-            result += `\\usepackage{algpseudocode}\n`
-        }
         result += `\\begin{algorithm}\n`
         result += `\\begin{algorithmic}[1]\n`
         result += '\\caption{Algorithm Name}\\label{labelname}\n'
@@ -241,5 +237,12 @@ export class LatexVisitor extends MarkupGenerationVisitor {
         const object = expr.object.accept(this);
         const functionCall = expr.functionCall.accept(this);
         return `${object}.${functionCall}`;
+    }
+
+    getHeaders(): string {
+        let result =
+            `\\usepackage{algorithm}\n` +
+            `\\usepackage{algpseudocode}\n`;
+        return result;
     }
 }

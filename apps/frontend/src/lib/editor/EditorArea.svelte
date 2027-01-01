@@ -31,11 +31,11 @@
 {/snippet}
 
 {#snippet typst()}
-    <MarkupArea generator={(headers) => {return new TypstVisitor('  ', headers)}} />
+    <MarkupArea type="typst"/>
 {/snippet}
 
 {#snippet latex()}
-    <MarkupArea generator={(headers) => {return new LatexVisitor(headers)}} />
+    <MarkupArea type="latex"/>
 {/snippet}
 
 {#snippet guide()}
@@ -47,8 +47,6 @@
     import { shared } from "#lib/shared/state.svelte.ts";
     import TabGroup from "../shared/TabGroup.svelte";
     import MarkupArea from "./MarkupArea.svelte";
-    import { TypstVisitor } from "./typstVisitor";
-    import { LatexVisitor } from "./latexVisitor";
     import Guide from "./Guide.md";
     import data from "#lib/assets/algorithms.json"
     import { page } from "$app/state";

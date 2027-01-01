@@ -3,7 +3,7 @@
 <div id="variable-table" class="area border border-radius">
     <TabGroup {items}/>
     {#if shared.debug}
-    {printAst(shared.code)}
+    {shared.markup.ast}
     state:
     {#if shared.interpreterState == InterpreterState.READY}
     ready
@@ -29,8 +29,6 @@
     import VariableTable from "./VariableTable.svelte";
 
     import { shared } from "#lib/shared/state.svelte.ts";
-    import { parserChain } from "#lib/shared/ParserChain.ts";
-    import { ASTPrinter } from "@interactive-pseudo/interpreter";
     import { InterpreterState } from "#lib/shared/interpreterState.ts";
     import TabGroup from "#lib/shared/TabGroup.svelte";
     import GraphComponent from "./GraphComponent.svelte";
@@ -53,11 +51,6 @@
         }
     ]
 
-    function printAst(code: string) {
-        const ast = parserChain(code);
-        const printer = new ASTPrinter()
-        return ast.accept(printer)
-    }
 </script>
 
 <style>
